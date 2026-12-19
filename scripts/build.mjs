@@ -7,3 +7,5 @@ for (const name of Object.keys(themes)) {
   await copyFile('src/themes/' + name + '.css', 'dist/themes/' + name + '.css')
 }
 await writeFile('dist/styles.css', await read('src/themes/base.css') + await read('src/styles.css'))
+// Only the declared side-effect subpaths resolve. Unknown styles remain TS errors.
+await writeFile('dist/css.d.ts', 'export {}\n')

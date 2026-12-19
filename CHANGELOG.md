@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · UI-04a
+
+- Добавлены декларации CSS для строгого разрешения импортов в TypeScript 5.9 и 6.0.
+- Добавлена проверка одного npm-архива в изолированных копиях Revenue и Decision.
+
 ## Unreleased · UI-03a
 
 - AppShell, Navigation, Button, Panel. ESM, декларации, отдельные CSS темы.

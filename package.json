@@ -15,17 +15,33 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./themes/revenue.css": "./dist/themes/revenue.css",
-    "./themes/decision-indigo.css": "./dist/themes/decision-indigo.css",
-    "./themes/decision-slate.css": "./dist/themes/decision-slate.css",
-    "./themes/decision-plum.css": "./dist/themes/decision-plum.css"
+    "./styles.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./themes/revenue.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/revenue.css"
+    },
+    "./themes/decision-indigo.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/decision-indigo.css"
+    },
+    "./themes/decision-slate.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/decision-slate.css"
+    },
+    "./themes/decision-plum.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/decision-plum.css"
+    }
   },
   "scripts": {
     "build": "tsc && node scripts/build.mjs",
     "test": "python3 scripts/verify_tokens.py && npm run build && node --test test/*.test.mjs",
     "tokens:generate": "python3 scripts/verify_tokens.py --generate",
-    "story": "npm run build && tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict stories/shell.tsx && node scripts/story.mjs"
+    "story": "npm run build && tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict stories/shell.tsx && node scripts/story.mjs",
+    "test:consumers": "npm test && node scripts/consumers.mjs"
   },
   "peerDependencies": {
     "react": ">=19.2.7 <20",
