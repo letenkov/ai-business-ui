@@ -1,0 +1,25 @@
+.abu-theme[data-theme="decision-indigo"] {
+  --abu-color-background: #f5f5fa;
+  --abu-color-surface: #ffffff;
+  --abu-color-text: #23223d;
+  --abu-color-muted: #5e6076;
+  --abu-color-border: #dedfeb;
+  --abu-color-primary: #4338ca;
+  --abu-color-primary-hover: #3730a3;
+  --abu-color-accent: #c7d2fe;
+  --abu-color-sidebar: #201d46;
+  --abu-color-nav-active: #373365;
+  --abu-color-nav-text: #d6daed;
+  --abu-color-focus: #4338ca;
+  --abu-color-primary-soft: #eef0ff;
+  --abu-color-success-text: #06634f;
+  --abu-color-success-background: #def7ec;
+  --abu-color-warning-text: #845008;
+  --abu-color-warning-background: #fff0d3;
+  --abu-color-error-text: #82403c;
+  --abu-color-error-background: #ffece9;
+  --abu-color-neutral-text: #41555e;
+  --abu-color-neutral-background: #eef2f4;
+  --abu-color-on-primary: #ffffff;
+  --abu-color-on-sidebar: #ffffff;
+}

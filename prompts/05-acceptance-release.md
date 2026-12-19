@@ -1,0 +1,2 @@
+# UI-07 / UI-08 — acceptance and release plan
+Выполни checklist docs/05-quality/03-acceptance.md, tests in shared and consumer repos, accessibility & screenshot review, package integrity and dependency/secret scans. Сопоставь bundle baseline. Зафиксируй результаты и незапущенные проверки. Обнови integration guide, changelog, version policy. Предложи способ распространения (local tarball, GitHub Packages или npm) с доступами и rollback; не публикуй и не выбирай лицензию сам. Подготовь release candidate, запроси sign-off. Отдельно укажи любые blocking defects.

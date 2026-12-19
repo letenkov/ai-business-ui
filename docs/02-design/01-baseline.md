@@ -1,0 +1,25 @@
+# AS-IS · UI-01 на 19.12.2026
+
+Проверены GitHub main и локальные checkout. Revenue `61794a692f067481de5bd22985a1027a4f96f7a2`, Decision `97c0c8e53d99f422e9ef96f6dc95240723200415`. [Версии, сборки и измерения](../audit/README.md) · [все blob](../audit/tree.md) · [карта CSS](../audit/css.md) · [каталог](../audit/inventory.md).
+
+Revenue recovery-ui 0.1.0, React 19.2.7, TS 6.0.3, esbuild 0.28.2. Decision 0.5.0, React 19.3.1, TS 5.9.3, Vite 7.3.8 по lock. Decision styles.css — system-ui, main 1080px + padding 16px, bar wrap, card radius 6px, без media. При 360px ширина реестра 446px, с карточкой 517px. Получены размеры 54 окон обеих сборок на синтетике. Архив PNG не получен.
+
+| Параметр | Revenue CSS |
+|---|---|
+| Background | #f3f6f7 |
+| Text | #172e35 |
+| Muted | #60737c |
+| Ink/sidebar | #102c34 |
+| Primary | #00765e |
+| Brand accent | #65e4bc |
+| Line | #dde5e8 |
+| Typography | 15px/1.5 system font; heading 32px |
+| Sidebar | 246px; padding 30px 18px |
+| Main | 36px vertical, clamp(22px,4vw,72px); max 1560px |
+| Panel | radius 16px, padding 26px |
+| Buttons/fields | min-height 44px, radius 9px |
+| Metric cards | 4 columns; 2 at or below 1220px; first dark |
+| Responsive | shell stacks at or below 1000px, compact at or below 740px |
+| Active navigation | #22474c; accent foreground |
+
+Глобальные селекторы ограничить при миграции. Сохранить разницу между кнопками находок Revenue и нативными таблицами Decision. До правок приложений завершить съёмку по [матрице](../audit/backlog.md).
