@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { act, createElement as h, createRef } from 'react'
-import { AppShell, Navigation, Button, Panel, Brand, PageHeader, Field, Input, Select, Textarea, Feedback, Loading, EmptyState } from '@letenkov/ai-business-ui'
+import { AppShell, Navigation, Button, Panel, MetricGrid, MetricCard, StatusBadge, TableRegion, Brand, PageHeader, Field, Input, Select, Textarea, Feedback, Loading, EmptyState } from '@letenkov/ai-business-ui'
 
 const dom = new JSDOM('<div id="root"></div>')
 globalThis.window = dom.window
@@ -193,4 +193,79 @@ test('loading has a textual status and empty action is operable', async () => {
   assert.equal(find('h3').textContent,'Нет записей')
   await act(()=>find('button').click())
   assert.equal(clicks,1)
+})
+
+test('a single metric keeps its default variant and zero value', async () => {
+  await render(h(MetricGrid, null, h(MetricCard, {label:'Количество', value:0})))
+  assert.equal(find('dt').textContent, 'Количество')
+  assert.equal(find('dd').textContent, '0')
+  assert.ok(find('dl.abu-metric--normal'))
+  assert.equal(find('.abu-metric-icon'), null)
+})
+
+test('metric variants follow stable keys when two or four cards are reordered', async () => {
+  const values = ['emphasis', 'warning', 'normal', 'normal']
+  const grid = order => h(MetricGrid, null, order.map(i => h(MetricCard, {
+    key:i, variant:values[i], label:'Значение ' + i, value:h('span', null, String(i)), icon:h('svg'),
+  })))
+  await render(grid([1,0]))
+  const warning = find('.abu-metric--warning')
+  assert.equal(warning, find('dl'))
+  assert.ok(warning.querySelector('[aria-hidden=true] svg'))
+  await render(grid([2,0,1,3]))
+  assert.equal(warning, all('dl')[2])
+  assert.equal(warning.querySelector('dd').textContent, '1')
+  assert.equal(find('.abu-metric--emphasis'), all('dl')[1])
+  assert.equal(all('.abu-metric--normal').length, 2)
+  assert.doesNotMatch(readFileSync('dist/styles.css','utf8'), /\.abu-metric[^{}]*:(first|last|nth)-child/)
+})
+
+test('badges keep visible literal text without making each row a live region', async () => {
+  for (const tone of ['warning','success','error','neutral','info']) {
+    await render(h(StatusBadge, {text:'<проверка>', tone}))
+    const badge = find('.abu-badge--' + tone)
+    assert.equal(badge.textContent, '<проверка>')
+    assert.equal(badge.childElementCount, 0)
+    assert.equal(badge.matches('[role],[aria-live]'), false)
+  }
+})
+
+test('named table region preserves native headers, focus, form fields and actions', async () => {
+  let selected
+  const table = h('table', null,
+    h('caption', null, 'Записи'),
+    h('thead', null, h('tr', null, ['ID','Имя','Выбор'].map(s=>h('th',{key:s,scope:'col'},s)))),
+    h('tbody', null, h('tr', null, h('th',{scope:'row'},'01'),
+      h('td', null, h(Input,{'aria-label':'Имя 01',defaultValue:'Демо'})),
+      h('td', null, h(Button,{onClick:()=>{ selected = '01' }},'Выбрать 01')))))
+  await render(h(TableRegion, {label:'Реестр'}, table))
+  const region = find('[role=region][aria-label="Реестр"]')
+  region.focus()
+  assert.equal(document.activeElement, region)
+  assert.equal(region.tabIndex, 0)
+  assert.equal(find('table').caption.textContent, 'Записи')
+  assert.equal(all('th[scope=col]').length, 3)
+  assert.equal(find('th[scope=row]').textContent,'01')
+  assert.equal(find('td input').value, 'Демо')
+  await act(()=>find('td button').click())
+  assert.equal(selected,'01')
+})
+
+test('table scrolls only far enough to reveal a partly hidden focused control', async () => {
+  await render(h(TableRegion, {label:'Таблица'}, h(Button, null, 'Выбрать')))
+  const region = find('[role=region]')
+  const button = find('button')
+  Object.defineProperties(region, {clientWidth:{value:300},scrollWidth:{value:800}})
+  region.getBoundingClientRect = () => ({left:10, right:310})
+  button.getBoundingClientRect = () => ({left:250, right:350})
+  button.focus()
+  assert.equal(region.scrollLeft, 46)
+  region.focus()
+  button.getBoundingClientRect = () => ({left:80, right:180})
+  button.focus()
+  assert.equal(region.scrollLeft, 46)
+  region.focus()
+  button.getBoundingClientRect = () => ({left:-20, right:80})
+  button.focus()
+  assert.equal(region.scrollLeft, 10)
 })

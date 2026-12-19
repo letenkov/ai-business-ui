@@ -33,4 +33,9 @@
   --abu-color-alert-success-text: #055943;
   --abu-color-alert-success-background: #d3f6e5;
   --abu-color-empty-icon: #5e6076;
+  --abu-color-metric-label: #5e6076;
+  --abu-color-metric-inverse-label: #d6daed;
+  --abu-color-metric-inverse-icon-bg: #373365;
+  --abu-color-metric-warning-bg: #fff1dc;
+  --abu-color-metric-warning-icon: #a9640b;
 }

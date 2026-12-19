@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · UI-03c
+
+- MetricGrid, MetricCard, StatusBadge и TableRegion.
+- Горизонтальная прокрутка до сфокусированного элемента таблицы, проверка 39 вариантов интерфейса.
+
 ## Unreleased · UI-03b
 
 - Brand, PageHeader, Field, Input, Select, Textarea, Feedback, Loading и EmptyState.

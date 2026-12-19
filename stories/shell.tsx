@@ -1,3 +1,4 @@
+import { MetricsExample, TableExample } from './data'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AppShell, Brand, Button, EmptyState, Feedback, Field, Input, Loading, PageHeader, Panel, Select, Textarea } from '@letenkov/ai-business-ui'
@@ -39,7 +40,8 @@ function Story() {
         activeId={index}
         onNavigate={setIndex}
       >
-        <PageHeader title={items[Number(index)]} subtitle="КАТАЛОГ КОМПОНЕНТОВ · UI-03b" />
+        <PageHeader title={items[Number(index)]} subtitle="КАТАЛОГ КОМПОНЕНТОВ · UI-03c" />
+        {example === 'analyst' && index === '0' && <MetricsExample />}
         <Panel title="Оболочка и навигация">
           <div className="demo-fields">
             <Field label="Меню">{props =>
@@ -70,6 +72,7 @@ function Story() {
             </Field>
           </div>
         </Panel>
+        <TableExample />
         <Panel title="Тестовая заметка">
           {mode === 'empty' && <EmptyState title="Заметок нет" description="Создайте первую заметку."
             icon={navigation[0].icon} action={<Button onClick={() => setMode('edit')}>Создать</Button>} />}

@@ -25,10 +25,11 @@ sync('base.css','.abu-theme {\n'+lines('size',t['geometry'])+lines('type',t['typ
 assert set(t['themes']) == {'revenue', 'decision-indigo', 'decision-slate', 'decision-plum'}
 status_keys={tone+part for tone in ('success','warning','error','neutral') for part in ('Text','Background')}
 status_keys.update({'alertErrorText','alertErrorBackground','alertSuccessText','alertSuccessBackground'})
+status_keys.update({'metricWarningBg','metricWarningIcon'})
 alpha_keys={'navHover','accountDivider','panelShadow'}
 required=status_keys | alpha_keys | set('''background surface text muted border primary primaryHover
     accent sidebar navActive navText focus primarySoft onPrimary onSidebar focusOnDark
-    controlBorderStrong secondaryHover emptyIcon'''.split())
+    controlBorderStrong secondaryHover emptyIcon metricLabel metricInverseLabel metricInverseIconBg'''.split())
 pairs=[('text','surface',4.5),('text','background',4.5),('muted','surface',4.5),('muted','background',4.5),('onPrimary','primary',4.5),('onPrimary','primaryHover',4.5),('onSidebar','sidebar',4.5),('navText','sidebar',4.5),('accent','navActive',4.5),('sidebar','accent',4.5),('successText','successBackground',4.5),('warningText','warningBackground',4.5),('errorText','errorBackground',4.5),('neutralText','neutralBackground',4.5),('focus','surface',3)]
 pairs += [('focus','background',3),('focusOnDark','sidebar',3),('focusOnDark','navActive',3),
           ('controlBorderStrong','surface',3),('controlBorderStrong','secondaryHover',3),
@@ -36,6 +37,8 @@ pairs += [('focus','background',3),('focusOnDark','sidebar',3),('focusOnDark','n
 pairs += [('alertErrorText','alertErrorBackground',4.5),('alertSuccessText','alertSuccessBackground',4.5),
           ('alertErrorText','surface',4.5),('alertErrorText','background',4.5),
           ('primary','background',4.5),('sidebar','surface',4.5),('emptyIcon','surface',3)]
+pairs += [('metricLabel','surface',4.5),('metricInverseLabel','sidebar',4.5),
+          ('accent','metricInverseIconBg',3),('metricWarningIcon','metricWarningBg',3)]
 for name, colors in t['themes'].items():
     assert set(colors)==required, name
     for key,value in colors.items():

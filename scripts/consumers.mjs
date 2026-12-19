@@ -14,7 +14,7 @@ const targets = [
 const read = path => readFileSync(path, 'utf8')
 const fileHash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const tmp = mkdtempSync(join(tmpdir(), 'abu-smoke-'))
-const output = resolve('test-results/ui-03b')
+const output = resolve('test-results/ui-03c')
 mkdirSync(output, {recursive:true})
 const cache = join(tmp, 'cache')
 const run = (cwd, command, ...args) =>
@@ -28,6 +28,7 @@ const colors = Object.fromEntries(Object.entries(tokens.themes).map(([name, them
 
 function pack() {
   const allowed = ['README.md','package.json','dist/index.js','dist/index.d.ts','dist/css.d.ts','dist/styles.css',
+    'dist/data-display.js','dist/data-display.d.ts',
     'dist/fields.js','dist/fields.d.ts','dist/feedback.js','dist/feedback.d.ts',
     ...Object.keys(colors).map(name => 'dist/themes/' + name + '.css')].sort()
   const args = ['pack','--json','--cache',cache,'--pack-destination',tmp]
@@ -153,8 +154,8 @@ try {
   const {archive,...info} = pack()
   const results = targets.map(target => consumer(target,{archive,...info}))
   const pages = JSON.stringify(results.map(r => r.page)).replaceAll('<','\\u003c')
-  const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><title>UI-03b</title>
-    <h1>UI-03b · Проверка пакета</h1><p id="status">Ожидание</p>
+  const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><title>UI-03c</title>
+    <h1>UI-03c · Проверка пакета</h1><p id="status">Ожидание</p>
     <script>
     const results = {}
     window.report = (name,status) => {

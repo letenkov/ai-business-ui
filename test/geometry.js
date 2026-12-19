@@ -36,6 +36,36 @@ async function check(width) {
       assert(control.labels.length === 1, 'подпись ' + control.type)
     }
     assert(win.getComputedStyle(find('h1')).fontSize === (width > 740 ? '32px' : '26px'), 'заголовок')
+    if (name === 'analyst') {
+      const grid = win.getComputedStyle(find('.abu-metrics'))
+      assert(grid.gridTemplateColumns.split(' ').length === (width <= 1220 ? 2 : 4), 'колонки метрик')
+      assert(grid.columnGap === (width <= 740 ? '9px' : '16px'), 'интервал метрик')
+      const metric = find('.abu-metric')
+      assert(win.getComputedStyle(metric).paddingTop === (width <= 740 ? '13px' : '21px'), 'отступ метрики')
+      assert(find('.abu-metric-icon').offsetWidth === (width <= 740 ? 21 : 33), 'иконка')
+      const label = find('.abu-metric-label span:last-child')
+      const value = find('.abu-metric-value')
+      const original = [label.textContent, value.textContent]
+      label.textContent = 'СверхдлинныйЗаголовокБезПробелов'
+      value.textContent = '123456789012345678901234567890,00 ₽'
+      assert(metric.scrollWidth <= metric.clientWidth, 'длинные значения')
+      ;[label.textContent, value.textContent] = original
+    }
+    const region = find('.abu-table-region')
+    assert(region.querySelectorAll('th[scope=col]').length === 6, 'заголовки таблицы')
+    region.focus()
+    assert(doc.activeElement === region, 'фокус таблицы')
+    if (width === 360) assert(region.scrollWidth > region.clientWidth, 'локальная прокрутка')
+    const action = region.querySelector('button')
+    action.focus()
+    await next()
+    const bounds = region.getBoundingClientRect()
+    const target = action.getBoundingClientRect()
+    assert(target.left >= bounds.left + 5 && target.right <= bounds.right - 5, 'видимость действия')
+    action.click()
+    await next()
+    assert(action.getAttribute('aria-pressed') === 'true' && find('output').textContent.includes('D-01'), 'выбор строки')
+    assert(doc.documentElement.scrollWidth === width, 'ширина после прокрутки')
     const note = find('[name=note]')
     note.value = ''
     find('button[type=submit]').click()
@@ -61,7 +91,7 @@ async function check(width) {
   }
 }
 
-const widths = [360, 739, 740, 741, 768, 999, 1000, 1001, 1024, 1440]
+const widths = [360, 739, 740, 741, 768, 999, 1000, 1001, 1024, 1219, 1220, 1221, 1440]
 // Each invalid submit focuses its input. Concurrent frames would steal that focus.
 async function runChecks() {
   const errors = []

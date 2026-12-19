@@ -12,7 +12,7 @@ const template = await readFile('stories/index.html', 'utf8')
 const checks = await readFile('test/geometry.js', 'utf8')
 const markup = JSON.stringify(template).replaceAll('<', '\\u003c')
 await writeFile('test-results/geometry.html', `<!doctype html>
-<html lang="ru"><meta charset="utf-8"><title>UI-03b · Геометрия</title>
+<html lang="ru"><meta charset="utf-8"><title>UI-03c · Геометрия</title>
 <h1>Проверка размеров</h1><p id="result">Проверка…</p>
 <script>const template = ${markup}
 ${checks}</script></html>`)

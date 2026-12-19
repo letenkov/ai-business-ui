@@ -1,5 +1,7 @@
 # AS-IS · UI-01 на 19.12.2026
 
+UI-03c · Локальные SHA и frontend обоих продуктов без изменений. [Проверка компонентов](../05-quality/07-ui-03c.md).
+
 UI-03b · Повторно проверены локальные SHA и чистота frontend обоих продуктов. [Результаты](../05-quality/06-ui-03b.md).
 
 На UI-01 проверены GitHub main и локальные checkout. На UI-04a повторно сверены GitHub main, локальные SHA и чистота frontend, изменений нет. [Контрольные сборки](../05-quality/05-ui-04a.md). Revenue `61794a692f067481de5bd22985a1027a4f96f7a2`, Decision `97c0c8e53d99f422e9ef96f6dc95240723200415`. [Версии, сборки и измерения](../audit/README.md) · [все blob](../audit/tree.md) · [карта CSS](../audit/css.md) · [каталог](../audit/inventory.md).

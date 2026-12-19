@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AppShell, Brand, Button, EmptyState, Feedback, Field, Input, Loading, PageHeader, Panel, Select, Textarea } from '@letenkov/ai-business-ui'
+import { AppShell, Brand, Button, EmptyState, Feedback, Field, Input, Loading, MetricCard, MetricGrid, StatusBadge, TableRegion, PageHeader, Panel, Select, Textarea } from '@letenkov/ai-business-ui'
 import '@letenkov/ai-business-ui/styles.css'
 import '@letenkov/ai-business-ui/themes/revenue.css'
 import '@letenkov/ai-business-ui/themes/decision-indigo.css'
@@ -13,7 +13,16 @@ export function PackageSmoke({ initial }: { initial: 'revenue' | 'decision-indig
     <div className="abu-theme" data-theme={theme}>
       <AppShell brand={<Brand name="Демо" />} navigation={items} activeId={page} onNavigate={setPage}>
         <PageHeader title={page} subtitle="Демо" />
+        <MetricGrid>
+          <MetricCard label="Тест" value={0} variant="emphasis" />
+          <MetricCard label="Пример" value="12" variant="warning" icon="!" />
+        </MetricGrid>
         <Panel title="Тест пакета">
+          <TableRegion label="Примеры">
+            <table><caption>Тест</caption><thead><tr><th scope="col">Статус</th></tr></thead>
+              <tbody><tr><td><StatusBadge tone="warning" text="Проверка" /></td></tr></tbody>
+            </table>
+          </TableRegion>
           <Field label="Заметка" description="Текст" error={page === 'second' ? 'Проверьте текст' : undefined}>
             {props => <Input {...props} name="note" />}
           </Field>

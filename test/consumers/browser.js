@@ -18,6 +18,14 @@ async function verify() {
   check(getComputedStyle(note).minHeight === '44px' && getComputedStyle(get('select')).minHeight === '44px', 'controls')
   check(getComputedStyle(get('textarea')).fontFamily.includes('monospace'), 'mono')
   check(get('[role=status]') && get('.abu-brand') && get('.abu-feedback'), 'slots')
+  const grid = get('.abu-metrics')
+  const region = get('[role=region]')
+  check(getComputedStyle(grid).display === 'grid' && get('dd').textContent === '0', 'metrics')
+  check(getComputedStyle(region).overflowX === 'auto' && region.tabIndex === 0, 'table region')
+  const badge = get('td .abu-badge')
+  const statusColor = getComputedStyle(badge).backgroundColor
+  check(badge.textContent === 'Проверка' && getComputedStyle(badge).borderRadius === '20px', 'status')
+  const metricColor = getComputedStyle(get('.abu-metric--emphasis')).backgroundColor
   note.value = 'черновик'
   get('nav button:last-child').click()
   await frame()
@@ -29,6 +37,8 @@ async function verify() {
   const other = initial === 'revenue' ? 'decision-indigo' : 'revenue'
   check(theme.dataset.theme === other && color() === colors[other], 'theme change')
   check(get('input[name=note]') === note && note.value === 'черновик', 'input identity')
+  check(getComputedStyle(badge).backgroundColor === statusColor, 'stable status')
+  check(getComputedStyle(get('.abu-metric--emphasis')).backgroundColor !== metricColor, 'metric theme')
   return 'PASS'
 }
 verify().then(result => parent.report(initial, result), e => parent.report(initial, 'FAIL ' + e.message))
