@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · UI-03b
+
+- Brand, PageHeader, Field, Input, Select, Textarea, Feedback, Loading и EmptyState.
+- Каталог форм и проверка состояний в двух сборках.
+
 ## Unreleased · UI-04a
 
 - Добавлены декларации CSS для строгого разрешения импортов в TypeScript 5.9 и 6.0.

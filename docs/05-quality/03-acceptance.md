@@ -1,5 +1,7 @@
 # Definition of Done и приёмка
 
+[Журнал UI-03b · формы и состояния](06-ui-03b.md)
+
 [Журнал UI-01/02](../audit/README.md). [Проверки UI-03a](04-ui-03a.md). До миграции остаётся PNG baseline.
 
 

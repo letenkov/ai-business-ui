@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AppShell, Button, Panel } from '@letenkov/ai-business-ui'
+import { AppShell, Brand, Button, EmptyState, Feedback, Field, Input, Loading, PageHeader, Panel, Select, Textarea } from '@letenkov/ai-business-ui'
 
 const examples = {
   analyst: { brand: 'Revenue Recovery', role: 'Аналитик', items: ['Сводка', 'Сверка'] },
@@ -20,7 +20,9 @@ function Story() {
   const [example, setExample] = useState<keyof typeof examples>('analyst')
   const [theme, setTheme] = useState('revenue')
   const [index, setIndex] = useState('0')
-  const [busy, setBusy] = useState(false)
+  const [mode, setMode] = useState('edit')
+  const busy = mode === 'loading'
+  const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const { brand, items, role } = examples[example]
   const navigation = items.map((label, i) => ({
@@ -31,18 +33,17 @@ function Story() {
   return (
     <div className="abu-theme" data-theme={theme}>
       <AppShell
-        brand={<strong className="demo-logo">{brand}</strong>}
+        brand={<Brand name={brand} icon={navigation[0].icon} />}
         account={<span><small>ДЕМО</small>{role}</span>}
         navigation={navigation}
         activeId={index}
         onNavigate={setIndex}
       >
-        <small>КАТАЛОГ КОМПОНЕНТОВ · UI-03a</small>
-        <h1>{items[Number(index)]}</h1>
+        <PageHeader title={items[Number(index)]} subtitle="КАТАЛОГ КОМПОНЕНТОВ · UI-03b" />
         <Panel title="Оболочка и навигация">
-          <div className="demo-row">
-            <label>Меню
-              <select value={example} onChange={event => {
+          <div className="demo-fields">
+            <Field label="Меню">{props =>
+              <Select {...props} value={example} onChange={event => {
                 const value = event.target.value as keyof typeof examples
                 setExample(value)
                 setTheme(value === 'decision' ? 'decision-indigo' : 'revenue')
@@ -51,27 +52,58 @@ function Story() {
                 <option value="admin">Импорт · 1 раздел</option>
                 <option value="analyst">Сводка · 2 раздела</option>
                 <option value="decision">Реестр · 5 разделов</option>
-              </select>
-            </label>
-            <label>Тема
-              <select value={theme} onChange={event => setTheme(event.target.value)}>
+              </Select>}
+            </Field>
+            <Field label="Тема">{props =>
+              <Select {...props} value={theme} onChange={event => setTheme(event.target.value)}>
                 {Object.entries(themes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-              </select>
-            </label>
+              </Select>}
+            </Field>
+            <Field label="Состояние">{props =>
+              <Select {...props} value={mode} onChange={event => setMode(event.target.value)}>
+                <option value="edit">Редактирование</option>
+                <option value="loading">Загрузка</option>
+                <option value="empty">Пустой список</option>
+                <option value="error">Ошибка</option>
+                <option value="warning">Предупреждение</option>
+              </Select>}
+            </Field>
           </div>
         </Panel>
-        <Panel title="Действия формы" actions={<label><input type="checkbox" checked={busy} onChange={event => setBusy(event.target.checked)} /> Занято</label>}>
-          <form onSubmit={event => { event.preventDefault(); setSaved(true) }} onReset={() => setSaved(false)}>
-            <label>Тестовая заметка
-              <input name="note" defaultValue="Сравнить темы" onChange={() => setSaved(false)} />
-            </label>
-            <div className="demo-row">
-              <Button type="submit" busy={busy}>Сохранить</Button>
-              <Button variant="secondary" type="reset">Сбросить</Button>
-              <Button disabled>Недоступно</Button>
-            </div>
-            <output>{saved ? 'Форма отправлена локально.' : 'Синтетический пример. Данные не отправляются в сеть.'}</output>
-          </form>
+        <Panel title="Тестовая заметка">
+          {mode === 'empty' && <EmptyState title="Заметок нет" description="Создайте первую заметку."
+            icon={navigation[0].icon} action={<Button onClick={() => setMode('edit')}>Создать</Button>} />}
+          {busy && <Loading label="Загрузка заметки…" />}
+          {mode === 'error' && <Feedback tone="error" announce="alert">Ошибка загрузки. Повторите попытку.</Feedback>}
+          {mode === 'warning' && <Feedback tone="warning" announce="status">Внимание! Введённые данные исчезнут при перезагрузке.</Feedback>}
+          <div hidden={mode === 'empty'}>
+            <form noValidate onSubmit={event => {
+              event.preventDefault()
+              const input = event.currentTarget.elements.namedItem('note') as HTMLInputElement
+              const valid = Boolean(input.value.trim())
+              setError(valid ? '' : 'Введите название заметки.')
+              setSaved(valid)
+              if (!valid) input.focus()
+            }} onReset={() => { setSaved(false); setError('') }} onChange={() => setSaved(false)}>
+              <Field label="Название" description="Обязательное поле" error={error}>{props =>
+                <Input {...props} name="note" required defaultValue="Сравнить темы" disabled={busy} onChange={() => setError('')} />}
+              </Field>
+              <div className="demo-fields">
+                <Field label="Дата">{props => <Input {...props} type="date" name="date" disabled={busy} />}</Field>
+                <Field label="Месяц">{props => <Input {...props} type="month" name="month" disabled={busy} />}</Field>
+                <Field label="Файл">{props => <Input {...props} type="file" name="file" disabled={busy} />}</Field>
+              </div>
+              <Field label="Описание">{props => <Textarea {...props} name="body" rows={3} disabled={busy} />}</Field>
+              <div className="demo-row">
+                <Button type="submit" busy={busy}>Сохранить</Button>
+                <Button variant="secondary" type="reset" disabled={busy}>Сбросить</Button>
+                <Button disabled>Недоступно</Button>
+              </div>
+              {saved && mode === 'edit'
+                ? <Feedback tone="success" announce="status">Форма проверена локально.</Feedback>
+                : <Feedback tone="info" announce="off">Синтетический пример. Данные и файлы не отправляются в сеть.</Feedback>}
+            </form>
+          </div>
         </Panel>
       </AppShell>
     </div>

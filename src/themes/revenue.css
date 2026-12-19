@@ -28,4 +28,9 @@
   --abu-color-nav-hover: #ffffff10;
   --abu-color-account-divider: #ffffff20;
   --abu-color-panel-shadow: #1e3e4704;
+  --abu-color-alert-error-text: #9f332b;
+  --abu-color-alert-error-background: #fff0ef;
+  --abu-color-alert-success-text: #055943;
+  --abu-color-alert-success-background: #d3f6e5;
+  --abu-color-empty-icon: #66878a;
 }

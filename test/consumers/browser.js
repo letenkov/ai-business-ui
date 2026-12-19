@@ -14,10 +14,16 @@ async function verify() {
   const theme = get('.abu-theme')
   const color = () => getComputedStyle(button).backgroundColor
   check(theme.dataset.theme === initial && color() === colors[initial], 'initial theme')
+  check(note.labels[0].textContent === 'Заметка' && note.ariaDescribedByElements.length === 1, 'label')
+  check(getComputedStyle(note).minHeight === '44px' && getComputedStyle(get('select')).minHeight === '44px', 'controls')
+  check(getComputedStyle(get('textarea')).fontFamily.includes('monospace'), 'mono')
+  check(get('[role=status]') && get('.abu-brand') && get('.abu-feedback'), 'slots')
   note.value = 'черновик'
   get('nav button:last-child').click()
   await frame()
   check(get('h1').textContent === 'second' && get('nav button:last-child').ariaCurrent === 'page', 'navigation')
+  check(note.getAttribute('aria-invalid') === 'true' && note.ariaDescribedByElements.length === 2, 'field error')
+  check(get('.abu-empty') && !get('[role=status]'), 'empty')
   button.click()
   await frame()
   const other = initial === 'revenue' ? 'decision-indigo' : 'revenue'

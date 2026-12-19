@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { act, createElement as h, createRef } from 'react'
-import { AppShell, Navigation, Button, Panel } from '@letenkov/ai-business-ui'
+import { AppShell, Navigation, Button, Panel, Brand, PageHeader, Field, Input, Select, Textarea, Feedback, Loading, EmptyState } from '@letenkov/ai-business-ui'
 
 const dom = new JSDOM('<div id="root"></div>')
 globalThis.window = dom.window
@@ -108,4 +108,89 @@ test('CSS is scoped and all referenced variables exist for every theme', () => {
     const colors = read('dist/themes/' + theme + '.css')
     for (const [,name] of vars) assert.ok((css + colors).includes(name + ':'), theme + ' ' + name)
   }
+})
+
+test('brand hides decorative icon and page header renders one h1 and an action', async () => {
+  await render(h('div', null, h(Brand, { name:'Демо', icon:h('svg') }),
+    h(PageHeader, { title:'Реестр', subtitle:'Пример', actions:h(Button,null,'Создать') })))
+  assert.ok(find('.abu-brand [aria-hidden=true] svg'))
+  assert.equal(all('h1').length, 1)
+  assert.equal(find('h1').textContent, 'Реестр')
+  assert.equal(find('header button').textContent, 'Создать')
+  assert.equal(find('.abu-page-subtitle').textContent, 'Пример')
+})
+
+test('Field merges descriptors, removes stale errors and keeps input identity', async () => {
+  const page = error => h('div', null, h('span',{id:'external'},'Условия'),
+    h(Field, {label:'Имя', description:'Подсказка', error, 'aria-describedby':'external'},
+      props => h(Input, {...props, name:'name'})),
+    h(Field, {label:'Дата'}, props => h(Input, {...props, type:'date'})))
+  await render(page('Ошибка'))
+  const input = find('input')
+  const texts = () => input.getAttribute('aria-describedby').split(' ').map(id => document.getElementById(id).textContent)
+  assert.deepEqual(texts(), ['Условия','Подсказка','Ошибка'])
+  assert.notEqual(input.id, find('input[type=date]').id)
+  assert.equal(input.labels[0].textContent, 'Имя')
+  assert.equal(input.getAttribute('aria-invalid'), 'true')
+  input.focus()
+  await render(page(undefined))
+  assert.equal(document.activeElement, input)
+  assert.deepEqual(texts(), ['Условия','Подсказка'])
+  assert.equal(input.hasAttribute('aria-invalid'), false)
+  assert.equal(find('input[type=date]').hasAttribute('aria-describedby'), false)
+})
+
+for (const type of ['date', 'month', 'file']) {
+  test('native input preserves ' + type + ' attributes and ref', async () => {
+    const ref = createRef()
+    await render(h(Field,{id:'control',label:'Поле'},props =>
+      h(Input,{...props,ref,type,required:true,name:'field',className:'custom',disabled:true})))
+    const input = ref.current
+    assert.equal(input, find('#control.custom.abu-control'))
+    assert.equal(input.type, type)
+    assert.equal(input.name, 'field')
+    assert.ok(input.required && input.disabled)
+    if (type === 'file') assert.equal(input.files.length, 0)
+  })
+}
+
+test('controlled select and mono textarea forward change, ref and form values', async () => {
+  const changes = []
+  const select = createRef(), text = createRef()
+  const page = value => h('form', null,
+    h(Select, {ref:select, name:'mode', value, onChange:e=>changes.push(e.target.value)},
+      h('option',{value:'a'},'A'),h('option',{value:'b'},'B')),
+    h(Textarea,{ref:text, name:'data', mono:true, rows:3, defaultValue:'{}'}))
+  await render(page('a'))
+  select.current.value = 'b'
+  await act(() => select.current.dispatchEvent(new window.Event('change',{bubbles:true})))
+  assert.deepEqual(changes, ['b'])
+  await render(page('b'))
+  assert.equal(text.current, find('textarea.abu-mono'))
+  assert.equal(text.current.rows, 3)
+  assert.deepEqual(Object.fromEntries(new window.FormData(find('form'))), {mode:'b',data:'{}'})
+})
+
+test('feedback announcement is explicit and independent of tone', async () => {
+  for (const tone of ['neutral','info','warning','error','success']) {
+    for (const announce of ['off','status','alert']) {
+      await render(h(Feedback, {tone,announce}, 'Сообщение'))
+      const message = find('.abu-feedback--' + tone)
+      assert.equal(message.textContent, 'Сообщение')
+      assert.equal(message.getAttribute('role'), announce === 'off' ? null : announce)
+    }
+  }
+})
+
+test('loading has a textual status and empty action is operable', async () => {
+  let clicks = 0
+  await render(h(Loading,{label:'Загрузка…'}))
+  assert.equal(find('[role=status]').textContent,'Загрузка…')
+  await render(h(EmptyState,{title:'Нет записей',description:'Измените запрос',icon:h('svg'),
+    action:h(Button,{onClick:()=>clicks++},'Сбросить')}))
+  assert.equal(find('[role=status]'),null)
+  assert.ok(find('[aria-hidden=true] svg'))
+  assert.equal(find('h3').textContent,'Нет записей')
+  await act(()=>find('button').click())
+  assert.equal(clicks,1)
 })

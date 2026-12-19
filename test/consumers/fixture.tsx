@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AppShell, Button, Panel } from '@letenkov/ai-business-ui'
+import { AppShell, Brand, Button, EmptyState, Feedback, Field, Input, Loading, PageHeader, Panel, Select, Textarea } from '@letenkov/ai-business-ui'
 import '@letenkov/ai-business-ui/styles.css'
 import '@letenkov/ai-business-ui/themes/revenue.css'
 import '@letenkov/ai-business-ui/themes/decision-indigo.css'
@@ -11,10 +11,16 @@ export function PackageSmoke({ initial }: { initial: 'revenue' | 'decision-indig
   const [page, setPage] = useState<typeof items[number]['id']>('first')
   return (
     <div className="abu-theme" data-theme={theme}>
-      <AppShell brand="Демо" navigation={items} activeId={page} onNavigate={setPage}>
-        <h1>{page}</h1>
+      <AppShell brand={<Brand name="Демо" />} navigation={items} activeId={page} onNavigate={setPage}>
+        <PageHeader title={page} subtitle="Демо" />
         <Panel title="Тест пакета">
-          <label>Заметка <input name="note" /></label>
+          <Field label="Заметка" description="Текст" error={page === 'second' ? 'Проверьте текст' : undefined}>
+            {props => <Input {...props} name="note" />}
+          </Field>
+          <Field label="Тип">{props => <Select {...props}><option>Демо</option></Select>}</Field>
+          <Field label="Пример">{props => <Textarea {...props} mono />}</Field>
+          {page === 'first' ? <Loading label="Загрузка…" /> : <EmptyState title="Нет записей" />}
+          <Feedback tone="info" announce="off">Синтетический пример</Feedback>
           <Button onClick={() => setTheme(theme === 'revenue' ? 'decision-indigo' : 'revenue')}>
             Сменить тему
           </Button>

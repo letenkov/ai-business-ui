@@ -1,5 +1,7 @@
 # AS-IS · UI-01 на 19.12.2026
 
+UI-03b · Повторно проверены локальные SHA и чистота frontend обоих продуктов. [Результаты](../05-quality/06-ui-03b.md).
+
 На UI-01 проверены GitHub main и локальные checkout. На UI-04a повторно сверены GitHub main, локальные SHA и чистота frontend, изменений нет. [Контрольные сборки](../05-quality/05-ui-04a.md). Revenue `61794a692f067481de5bd22985a1027a4f96f7a2`, Decision `97c0c8e53d99f422e9ef96f6dc95240723200415`. [Версии, сборки и измерения](../audit/README.md) · [все blob](../audit/tree.md) · [карта CSS](../audit/css.md) · [каталог](../audit/inventory.md).
 
 Revenue recovery-ui 0.1.0, React 19.2.7, TS 6.0.3, esbuild 0.28.2. Decision 0.5.0, React 19.3.1, TS 5.9.3, Vite 7.3.8 по lock. Decision styles.css — system-ui, main 1080px + padding 16px, bar wrap, card radius 6px, без media. При 360px ширина реестра 446px, с карточкой 517px. Получены размеры 54 окон обеих сборок на синтетике. Архив PNG не получен.
