@@ -4,10 +4,10 @@
 
 [Журнал UI-03b · формы и состояния](06-ui-03b.md)
 
-[Журнал UI-01/02](../audit/README.md). [Проверки UI-03a](04-ui-03a.md). До миграции остаётся PNG baseline.
+[Журнал UI-01/02](../audit/README.md). [Проверки UI-03a](04-ui-03a.md). Исходная серия PNG проверена. Оставшиеся сценарии перечислены в [матрице](../audit/backlog.md).
 
 
-- [ ] UI-01 реальный baseline SHA + inventory и скриншоты
+- [x] UI-01 реальный baseline SHA + inventory и [90 исходных PNG](../audit/baseline.md)
 - [x] Владелец выбрал тему Decision, одобрил визуальный эталон Revenue
 - [ ] Tokens schema/contrast и CSS scope проверены
 - [x] [Публичный API компонентов](08-ui-04b.md) документирован; нет business/network deps
