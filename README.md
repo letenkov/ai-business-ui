@@ -1,6 +1,12 @@
 # AI Business UI
 
-Общие React-компоненты для корпоративных приложений. В пакете доступны оболочка и навигация, заголовки, панели, кнопки, поля форм, сообщения, метрики, статусы и контейнер таблицы. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) задаёт визуальный эталон. Для [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) выбрана тема Indigo.
+AI Business UI — самостоятельная корпоративная дизайн-система для React и TypeScript. В локальной версии доступны 17 компонентов, семантические токены, четыре палитры и интерактивный каталог. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) — первые целевые потребители и источники визуальных требований.
+
+20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. В план входят [независимые темы](docs/02-design/04-themes.md), Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
+
+Сборка и выпуск дизайн-системы должны опираться на собственные проверки. Миграции Revenue Recovery и Decision Memory выделены в отдельные проекты и требуют отдельного согласования.
+
+[Публичный API](docs/06-enterprise/api.md) · [Интеграция и собственная палитра](docs/06-enterprise/integration.md) · [Руководство для агентов](docs/06-enterprise/agents.md)
 
 ## Локальный запуск
 
@@ -30,9 +36,9 @@ export function Example({ refresh }: { refresh: () => void }) {
   const [page, setPage] = useState<(typeof items)[number]['id']>('list')
   return (
     <div className="abu-theme" data-theme="decision-indigo">
-      <AppShell brand="Память решений" navigation={items} activeId={page} onNavigate={setPage}>
+      <AppShell brand="Рабочее пространство" navigation={items} activeId={page} onNavigate={setPage}>
         <h1>{page === 'list' ? 'Реестр' : 'Календарь'}</h1>
-        <Panel title="Решения" actions={<Button onClick={refresh}>Обновить</Button>}>
+        <Panel title="Записи" actions={<Button onClick={refresh}>Обновить</Button>}>
           Содержимое раздела
         </Panel>
       </AppShell>
@@ -41,6 +47,6 @@ export function Example({ refresh }: { refresh: () => void }) {
 }
 ```
 
-[Каталог API и проверка UI-04b](docs/05-quality/08-ui-04b.md) · [Метрики, статусы и таблицы UI-03c](docs/05-quality/07-ui-03c.md) · [Формы и состояния UI-03b](docs/05-quality/06-ui-03b.md) · [API и журнал UI-03a](docs/05-quality/04-ui-03a.md) · [Аудит](docs/audit/README.md) · [План миграции](docs/audit/backlog.md) · [ADR](docs/03-architecture/04-adr.md)
+[Каталог API и проверка UI-04b](docs/05-quality/08-ui-04b.md) · [Метрики, статусы и таблицы UI-03c](docs/05-quality/07-ui-03c.md) · [Формы и состояния UI-03b](docs/05-quality/06-ui-03b.md) · [API и журнал UI-03a](docs/05-quality/04-ui-03a.md) · [Аудит](docs/audit/README.md) · [План пилотных миграций](docs/audit/backlog.md) · [ADR](docs/03-architecture/04-adr.md)
 
 Версия 0.1.0 локальная. Публикация, лицензия и миграция продуктов требуют отдельного решения.

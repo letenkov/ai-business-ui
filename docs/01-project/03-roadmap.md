@@ -1,4 +1,6 @@
-# Roadmap и backlog
+# Дорожная карта
+
+[Product Roadmap и backlog DS](../06-enterprise/roadmap.md) утверждены 20.12.2026. Ниже исходная последовательность UI. Этапы UI-05 и UI-06 отложены.
 
 [Последовательность PR, оценки и критерии](../audit/backlog.md)
 

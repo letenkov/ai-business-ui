@@ -1,5 +1,6 @@
 # Миграция Revenue Recovery
 
+Отдельный проект по [UI-ADR-014](../06-enterprise/adr.md). Старт требует согласования владельца. Результаты проверок обязательны для приёмки этой миграции.
 
 1. Зафиксировать checkout SHA, package lock, реальный DOM и скриншоты desktop/mobile login/overview/terms/jobs/detail по четырём ролям на синтетике.
 2. Вынести цвета и геометрию в Revenue theme без изменений layout. Сопоставить ВСЕ исходные literals, включая hover, login gradient, SVG stroke, status, focus.
