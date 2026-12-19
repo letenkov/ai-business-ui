@@ -32,13 +32,20 @@ async function verify() {
   check(get('h1').textContent === 'second' && get('nav button:last-child').ariaCurrent === 'page', 'navigation')
   check(note.getAttribute('aria-invalid') === 'true' && note.ariaDescribedByElements.length === 2, 'field error')
   check(get('.abu-empty') && !get('[role=status]'), 'empty')
-  button.click()
-  await frame()
-  const other = initial === 'revenue' ? 'decision-indigo' : 'revenue'
-  check(theme.dataset.theme === other && color() === colors[other], 'theme change')
-  check(get('input[name=note]') === note && note.value === 'черновик', 'input identity')
-  check(getComputedStyle(badge).backgroundColor === statusColor, 'stable status')
-  check(getComputedStyle(get('.abu-metric--emphasis')).backgroundColor !== metricColor, 'metric theme')
+  const visited = new Set()
+  for (const _ of Object.keys(colors)) {
+    button.click()
+    await frame()
+    const current = theme.dataset.theme
+    check(color() === colors[current], 'theme change ' + current)
+    visited.add(current)
+    check(get('input[name=note]') === note && note.value === 'черновик', 'input identity')
+    check(getComputedStyle(badge).backgroundColor === statusColor, 'stable status')
+    if (current !== initial) {
+      check(getComputedStyle(get('.abu-metric--emphasis')).backgroundColor !== metricColor, 'metric theme')
+    }
+  }
+  check(visited.size === Object.keys(colors).length && theme.dataset.theme === initial, 'theme cycle')
   return 'PASS'
 }
 verify().then(result => parent.report(initial, result), e => parent.report(initial, 'FAIL ' + e.message))

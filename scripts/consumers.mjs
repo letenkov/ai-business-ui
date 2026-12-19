@@ -14,7 +14,7 @@ const targets = [
 const read = path => readFileSync(path, 'utf8')
 const fileHash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const tmp = mkdtempSync(join(tmpdir(), 'abu-smoke-'))
-const output = resolve('test-results/ui-03c')
+const output = resolve('test-results/ui-04b')
 mkdirSync(output, {recursive:true})
 const cache = join(tmp, 'cache')
 const run = (cwd, command, ...args) =>
@@ -111,6 +111,16 @@ function consumer([repo, sha, theme, bundler], pkg) {
   const ui = file('node_modules/@letenkov/ai-business-ui')
   for (const path of pkg.files) assert.equal(fileHash(join(ui,path)),fileHash(path),path)
 
+  const components = JSON.parse(run(dir, 'node', '--input-type=module', '-e', `
+    import * as ui from '@letenkov/ai-business-ui'
+    console.log(JSON.stringify(Object.keys(ui).filter(key => typeof ui[key] === 'function').sort()))
+  `))
+  assert.deepEqual(components, [
+    'AppShell', 'Brand', 'Button', 'EmptyState', 'Feedback', 'Field', 'Input', 'Loading',
+    'MetricCard', 'MetricGrid', 'Navigation', 'PageHeader', 'Panel', 'Select', 'StatusBadge',
+    'TableRegion', 'Textarea',
+  ])
+
   const appRequire = createRequire(file('package.json'))
   const uiRequire = createRequire(join(ui,'dist/index.js'))
   for (const name of ['react','react/jsx-runtime','react-dom','react-dom/client']) {
@@ -147,15 +157,15 @@ function consumer([repo, sha, theme, bundler], pkg) {
     assert.ok(after.css.includes(selector), selector)
   }
   if (bundler === 'esbuild') console.log(npm(dir,'test'))
-  return {page:browserPage(after,theme), result:{repo,sha,versions,before,after:after.sizes,archive:pkg.sha256}}
+  return {page:browserPage(after,theme), result:{repo,sha,components,versions,before,after:after.sizes,archive:pkg.sha256}}
 }
 
 try {
   const {archive,...info} = pack()
   const results = targets.map(target => consumer(target,{archive,...info}))
   const pages = JSON.stringify(results.map(r => r.page)).replaceAll('<','\\u003c')
-  const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><title>UI-03c</title>
-    <h1>UI-03c · Проверка пакета</h1><p id="status">Ожидание</p>
+  const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><title>UI-04b</title>
+    <h1>UI-04b · Проверка пакета</h1><p id="status">Ожидание</p>
     <script>
     const results = {}
     window.report = (name,status) => {

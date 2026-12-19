@@ -4,10 +4,14 @@ import '@letenkov/ai-business-ui/styles.css'
 import '@letenkov/ai-business-ui/themes/revenue.css'
 import '@letenkov/ai-business-ui/themes/decision-indigo.css'
 
+import '@letenkov/ai-business-ui/themes/decision-slate.css'
+import '@letenkov/ai-business-ui/themes/decision-plum.css'
+
+const themes = ['revenue', 'decision-indigo', 'decision-slate', 'decision-plum'] as const
 const items = [{ id: 'first', label: 'Обзор' }, { id: 'second', label: 'Список' }] as const
 
 export function PackageSmoke({ initial }: { initial: 'revenue' | 'decision-indigo' }) {
-  const [theme, setTheme] = useState(initial)
+  const [theme, setTheme] = useState<typeof themes[number]>(initial)
   const [page, setPage] = useState<typeof items[number]['id']>('first')
   return (
     <div className="abu-theme" data-theme={theme}>
@@ -30,7 +34,7 @@ export function PackageSmoke({ initial }: { initial: 'revenue' | 'decision-indig
           <Field label="Пример">{props => <Textarea {...props} mono />}</Field>
           {page === 'first' ? <Loading label="Загрузка…" /> : <EmptyState title="Нет записей" />}
           <Feedback tone="info" announce="off">Синтетический пример</Feedback>
-          <Button onClick={() => setTheme(theme === 'revenue' ? 'decision-indigo' : 'revenue')}>
+          <Button onClick={() => setTheme(themes[(themes.indexOf(theme) + 1) % themes.length]!)}>
             Сменить тему
           </Button>
         </Panel>

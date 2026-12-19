@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · UI-04b
+
+- Каталог API, проверка 17 экспортов и переключения четырёх тем в обеих сборках.
+
 ## Unreleased · UI-03c
 
 - MetricGrid, MetricCard, StatusBadge и TableRegion.
