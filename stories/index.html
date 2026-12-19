@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Business UI · Оболочка</title>
+<link rel="stylesheet" href="../dist/styles.css">
+<link rel="stylesheet" href="../dist/themes/revenue.css">
+<link rel="stylesheet" href="../dist/themes/decision-indigo.css">
+<link rel="stylesheet" href="../dist/themes/decision-slate.css">
+<link rel="stylesheet" href="../dist/themes/decision-plum.css">
+<style>
+body { margin: 0 }
+.demo-logo { font-size: 18px; letter-spacing: -.55px }
+small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--abu-color-primary) }
+aside small { color: var(--abu-color-nav-text) }
+h1 { margin: 4px 0 30px; font-size: var(--abu-type-heading-size); line-height: 1.2; letter-spacing: -.025em }
+.abu-panel + .abu-panel { margin-top: 20px }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+form { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) }
+label { min-width: 0; font-size: 14px; font-weight: 600 }
+select, input[name] { display: block; width: 100%; margin-top: 7px; box-sizing: border-box; min-height: 44px; padding: 10px 13px; font: inherit; font-weight: 400; color: var(--abu-color-text); background: var(--abu-color-surface); border: 1px solid var(--abu-color-control-border-strong); border-radius: var(--abu-size-control-radius) }
+select:focus-visible, input:focus-visible { outline: 3px solid var(--abu-color-focus); outline-offset: 2px }
+output { color: var(--abu-color-muted) }
+@media (max-width:740px) { h1 { font-size:26px; margin-bottom:18px } .demo-logo { font-size:15px } }
+</style>
+<div id="root"></div>
+<script src="../test-results/story.js"></script>
+</html>

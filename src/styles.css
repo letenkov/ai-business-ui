@@ -1,0 +1,149 @@
+.abu-shell, .abu-navigation, .abu-button, .abu-panel {
+  box-sizing: border-box;
+  font: var(--abu-type-body-size)/var(--abu-type-line-height) var(--abu-type-font-family);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.abu-shell {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: var(--abu-size-sidebar-width) minmax(0, 1fr);
+  color: var(--abu-color-text);
+  background: var(--abu-color-background);
+}
+.abu-sidebar, .abu-navigation {
+  background: var(--abu-color-sidebar);
+  color: var(--abu-color-on-sidebar);
+}
+.abu-sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 18px;
+  gap: 48px;
+}
+.abu-brand-slot, .abu-account {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 5px;
+}
+.abu-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 21px;
+  border-top: 1px solid var(--abu-color-account-divider);
+}
+.abu-main {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--abu-size-max-width);
+  padding: var(--abu-size-main-padding);
+  margin-inline: auto;
+}
+.abu-navigation {
+  display: grid;
+  gap: 7px;
+  max-width: 100%;
+}
+.abu-button, .abu-nav-item {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--abu-size-control-height);
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--abu-size-control-radius);
+  cursor: pointer;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.abu-button {
+  flex-wrap: wrap;
+  background: var(--abu-color-primary);
+  color: var(--abu-color-on-primary);
+}
+.abu-button:enabled:hover { background: var(--abu-color-primary-hover); }
+.abu-button--secondary {
+  padding: 10px 13px;
+  color: var(--abu-color-sidebar);
+  background: var(--abu-color-surface);
+  border: 1px solid var(--abu-color-control-border-strong);
+}
+.abu-button--secondary:enabled:hover { background: var(--abu-color-secondary-hover); }
+.abu-button:disabled { opacity: .6; cursor: default; }
+.abu-button[aria-busy="true"] { cursor: wait; }
+.abu-nav-item {
+  font: inherit;
+  font-weight: 500;
+  justify-content: start;
+  gap: 13px;
+  background: transparent;
+  color: var(--abu-color-nav-text);
+  text-align: start;
+}
+.abu-nav-icon {
+  display: inline-flex;
+  flex: none;
+}
+.abu-nav-icon > svg, .abu-button > svg { width: 18px; height: 18px; flex: none; }
+.abu-nav-item:hover { background: var(--abu-color-nav-hover); }
+.abu-nav-item[aria-current="page"] {
+  color: var(--abu-color-accent);
+  background: var(--abu-color-nav-active);
+  box-shadow: inset 3px 0 currentColor;
+}
+.abu-button:focus-visible, .abu-nav-item:focus-visible {
+  outline: 3px solid var(--abu-color-focus);
+  outline-offset: 2px;
+}
+.abu-sidebar :focus-visible, .abu-nav-item:focus-visible {
+  outline-color: var(--abu-color-focus-on-dark);
+}
+.abu-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 18px;
+  padding: var(--abu-size-panel-padding);
+  background: var(--abu-color-surface);
+  color: var(--abu-color-text);
+  border: 1px solid var(--abu-color-border);
+  border-radius: var(--abu-size-panel-radius);
+  box-shadow: 0 2px 3px var(--abu-color-panel-shadow);
+}
+.abu-panel-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.abu-panel-title { margin: 0 auto 0 0; font-size: 21px; letter-spacing: -.025em; }
+
+@media (max-width: 1000px) {
+  .abu-shell { display: block; }
+  .abu-sidebar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+  }
+  .abu-navigation { display: flex; flex-wrap: wrap; }
+  .abu-account { margin: 0; padding: 0; border: 0; font-size: 13px; }
+  .abu-nav-item { padding: 10px; }
+}
+@media (max-width: 740px) {
+  .abu-sidebar { padding: 12px; }
+  .abu-account { gap: 4px; }
+  .abu-navigation { order: 3; width: 100%; }
+  .abu-nav-item { flex: 1 0 auto; justify-content: center; text-align: center; }
+  .abu-main { padding: 24px 14px; }
+  .abu-panel { padding: 16px; }
+}

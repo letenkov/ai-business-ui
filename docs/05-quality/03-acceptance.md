@@ -1,10 +1,10 @@
 # Definition of Done и приёмка
 
-[Журнал UI-01/02](../audit/README.md). Приёмка открыта до PNG и решения владельца.
+[Журнал UI-01/02](../audit/README.md). [Проверки UI-03a](04-ui-03a.md). До миграции остаётся PNG baseline.
 
 
 - [ ] UI-01 реальный baseline SHA + inventory и скриншоты
-- [ ] Владелец выбрал тему Decision, одобрил визуальный эталон Revenue
+- [x] Владелец выбрал тему Decision, одобрил визуальный эталон Revenue
 - [ ] Tokens schema/contrast и CSS scope проверены
 - [ ] Публичный API компонентов документирован; нет business/network deps
 - [ ] Пакет собран и проверен в обоих сборщиках
