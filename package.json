@@ -62,7 +62,8 @@
     "tokens:generate": "python3 scripts/verify_tokens.py --generate",
     "story": "npm run build && tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict stories/shell.tsx && node scripts/story.mjs",
     "test:fixtures": "npm run build && node scripts/fixtures.mjs",
-    "test:consumers": "npm test && node scripts/consumers.mjs"
+    "test:consumers": "npm test && node scripts/consumers.mjs",
+    "playground": "npm run build && tsc -p playground && node scripts/playground.mjs"
   },
   "peerDependencies": {
     "react": ">=19.2.7 <20",

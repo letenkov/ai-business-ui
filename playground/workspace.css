@@ -1,0 +1,21 @@
+body { margin: 0 }
+.studio,.demo {
+  font: var(--abu-type-body-size)/var(--abu-type-line-height) var(--abu-type-font-family);
+  color:var(--abu-color-text); background:var(--abu-color-background);
+  box-sizing:border-box; min-height:100vh; padding:clamp(12px,3vw,44px);
+}
+.studio header,.toolbar,.demo .row {display:flex; align-items:center; flex-wrap:wrap; gap:16px}
+.studio header {font-size:22px; margin-bottom:24px; letter-spacing:-.03em}
+.studio header span {color:var(--abu-color-primary)}
+.toolbar {align-items:end; padding:18px; background:var(--abu-color-surface); border:1px solid var(--abu-color-border);border-radius:16px}
+.toolbar label {display:grid; gap:6px; flex:1 1 152px; font-size:14px}
+.viewport {margin-top:24px; overflow:auto}
+.viewport iframe {display:block; margin:auto; border:0; height:max(640px,76vh)}
+.demo {padding:8px; overflow-wrap:anywhere}
+.demo .abu-panel,.demo form,.demo [role=status] {display:grid; gap:16px}
+.demo table {width:100%;border-collapse:collapse; text-align:left}
+.demo th,.demo td {padding:12px; border-bottom:1px solid var(--abu-color-border)}
+.demo .wide {min-width:720px}
+.demo h2 {margin:0}
+.demo .row {justify-content:space-between}
+.demo .row + .row {border-top:1px solid var(--abu-color-border);padding-top:16px}
