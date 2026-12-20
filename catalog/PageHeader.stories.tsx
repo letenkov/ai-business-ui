@@ -11,9 +11,10 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  async play({ canvas }) {
+  async play({ canvasElement, canvas }) {
     const target = canvas.getByRole('heading',{level:1})
     await expect(target).toBeVisible()
+    canvasElement.dataset.playPassed = 'true'
   },
 }
 export const Alternative: Story = { args: { subtitle:'За месяц' } }

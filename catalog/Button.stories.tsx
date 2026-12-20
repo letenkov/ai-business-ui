@@ -11,11 +11,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  async play({ canvas, args }) {
+  async play({ canvasElement, canvas, args }) {
     const target = canvas.getByRole('button')
     await expect(target).toBeVisible()
     await userEvent.click(target)
     await expect(args.onClick).toHaveBeenCalled()
+    canvasElement.dataset.playPassed = 'true'
   },
 }
 export const Alternative: Story = { args: { busy:true, variant:'secondary' } }

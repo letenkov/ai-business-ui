@@ -11,11 +11,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  async play({ canvas }) {
+  async play({ canvasElement, canvas }) {
     const target = canvas.getByLabelText('Поиск')
     await expect(target).toBeVisible()
     await userEvent.type(target,'B')
     await expect(target).toHaveValue('B')
+    canvasElement.dataset.playPassed = 'true'
   },
 }
 export const Alternative: Story = { args: { disabled:true } }
