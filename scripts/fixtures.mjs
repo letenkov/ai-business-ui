@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { build, exercise, inspect, install, run } from './package-smoke.mjs'
 
 const tmp = mkdtempSync(join(tmpdir(),'abu-fixtures-'))
-const output = resolve('test-results/ds-04')
+const output = resolve('test-results/release')
 const targets = [['esbuild','emerald'], ['vite','indigo']]
 
 function fixture([bundler, theme], pkg) {
@@ -64,9 +64,9 @@ async function browserCheck(report) {
 
 try {
   assert.ok(process.argv.slice(2).every(arg => arg === '--browser'), 'Expected --browser or no flags')
-  const report = exercise(tmp,output,'DS-04',targets,fixture)
+  const report = exercise(tmp,output,'AI Business UI',targets,fixture)
   if (process.argv.includes('--browser')) await browserCheck(report)
-  else console.log('Browser not run. Open test-results/ds-04/smoke.html or use npm run test:fixtures -- --browser')
+  else console.log('Browser not run. Open test-results/release/smoke.html or use npm run test:fixtures -- --browser')
 } finally {
   rmSync(tmp,{recursive:true,force:true})
 }

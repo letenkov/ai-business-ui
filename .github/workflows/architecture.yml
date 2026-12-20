@@ -17,3 +17,66 @@ jobs:
       - run: npm test
       - name: Check packaged UI in esbuild, Vite and Chrome
         run: npm run test:fixtures -- --browser
+      - run: npm run story && npm run playground
+      - run: node scripts/playground-browser.mjs
+      - name: Verify the local archive and starter
+        run: |
+          node scripts/release.mjs
+          node scripts/test-bootstrap.mjs test-results/release/*.tgz
+      - name: Preserve the tested package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-ui
+          if-no-files-found: error
+          path: |
+            docs/releases/v0.2.0.md
+            test-results/release/*.tgz
+            test-results/release/SHA256SUMS
+            test-results/release/manifest.json
+            test-results/release/browser.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: playground-screenshots
+          path: test-results/playground/*.png
+          if-no-files-found: error
+  storybook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.15.1'
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
+      - working-directory: catalog
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run build
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v0.2.0'
+    needs: [architecture, storybook]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-ui
+      - name: Publish the tested files and compare the downloaded archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd test-results/release
+          sha256sum --check SHA256SUMS
+          test "$(jq -r .commit manifest.json)" = "$GITHUB_SHA"
+          test "v$(jq -r .version manifest.json)" = "$GITHUB_REF_NAME"
+          archive=letenkov-ai-business-ui-0.2.0.tgz
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "AI Business UI $GITHUB_REF_NAME" --notes-file ../../docs/releases/v0.2.0.md \
+            "$archive" SHA256SUMS manifest.json browser.json
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir retrieved
+          for file in "$archive" SHA256SUMS manifest.json browser.json; do cmp "$file" "retrieved/$file"; done
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false

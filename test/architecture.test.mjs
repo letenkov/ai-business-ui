@@ -126,7 +126,7 @@ test('archive rejects type leaks and unlisted files', t => {
   const pkg = join(dir,'package')
   mkdirSync(pkg)
   mkdirSync(join(pkg,'tools'))
-  for (const name of ['dist','package.json','README.md','tools/abu_theme.py','tools/theme.schema.json']) cpSync(name, join(pkg,name), {recursive:true})
+  for (const name of ['dist','package.json','LICENSE','README.md','tools/abu_theme.py','tools/theme.schema.json']) cpSync(name, join(pkg,name), {recursive:true})
   const archive = join(dir,'fixture.tgz')
   function packAndCheck() {
     const files = readdirSync(pkg, {recursive:true, withFileTypes:true})

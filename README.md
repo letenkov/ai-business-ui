@@ -2,7 +2,7 @@
 
 AI Business UI — самостоятельная корпоративная дизайн-система для React и TypeScript. В локальной версии доступны 17 компонентов, семантические токены, четыре палитры и интерактивный каталог. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) — первые целевые потребители и источники визуальных требований.
 
-20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. [Независимые темы](docs/02-design/04-themes.md) доступны локально. В план входят Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
+20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. [Независимые темы](docs/02-design/04-themes.md) доступны локально. В репозитории есть Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
 
 Сборка и выпуск дизайн-системы должны опираться на собственные проверки. Миграции Revenue Recovery и Decision Memory выделены в отдельные проекты и требуют отдельного согласования.
 
@@ -10,13 +10,28 @@ AI Business UI — самостоятельная корпоративная д�
 
 Для новых проектов используйте `emerald`, `indigo`, `slate` или `plum`. Старые имена сохранены. Для [сборки своей темы из JSON](docs/06-enterprise/integration.md#внешняя-тема-без-форка) и тестов нужен Python 3. Для использования готового CSS достаточно обычного импорта.
 
+## Установка в проект
+
+Для React и React DOM >=19.2.7 и <20 с поддержкой ESM и CSS. Получите проверенный архив и файл SHA256SUMS из каталога test-results/release. Поместите оба файла в vendor проекта. Проверьте сумму по доверенному отчёту выпуска.
+
+```sh
+(cd vendor && shasum -a 256 -c SHA256SUMS)
+npm install ./vendor/letenkov-ai-business-ui-0.2.0.tgz
+npm ls react react-dom
+```
+
+Сохраните архив, package.json и lockfile вместе. Пример импорта ниже. Для нового приложения см. [генератор Vite](docs/06-enterprise/bootstrap.md).
+
 ## Локальный запуск
 
 ```sh
 npm ci
 npm test
 npm run story
+npm run playground
 ```
+
+Откройте [Playground](playground/dist/index.html) для проверки пяти сценариев без сети. [Storybook](catalog/README.md) устанавливается отдельно.
 
 Открыть [интерактивный пример](stories/index.html) после сборки. Можно переключать меню из одного, двух и пяти разделов, сравнивать четыре темы, проверять ввод, ошибки, загрузку и пустое состояние. [Проверка геометрии](test-results/geometry.html) генерируется той же командой. Для сравнения палитр без установки зависимостей доступен [статический preview](preview/index.html).
 
@@ -26,7 +41,7 @@ npm run story
 
 ## Автономные проверки поставки
 
-`npm run test:fixtures` собирает пакет и устанавливает один архив в два временных проекта Vite и esbuild. Соседние репозитории не требуются. Нужен доступ к npm или заполненный кеш. Проверки типов, CSS и единственной копии React обязательны. Для ручной проверки открыть `test-results/ds-04/smoke.html` в Chrome и дождаться PASS у обоих сборщиков.
+`npm run test:fixtures` собирает пакет и устанавливает один архив в два временных проекта Vite и esbuild. Соседние репозитории не требуются. Нужен доступ к npm или заполненный кеш. Проверки типов, CSS и единственной копии React обязательны. Для ручной проверки открыть `test-results/release/smoke.html` в Chrome и дождаться PASS у обоих сборщиков.
 
 Для автоматической проверки в установленном Chrome выполнить `npm run test:fixtures -- --browser`. [Результаты и ограничения DS-03](docs/05-quality/11-ds-03.md).
 
@@ -59,4 +74,4 @@ export function Example({ refresh }: { refresh: () => void }) {
 
 [Каталог API и проверка UI-04b](docs/05-quality/08-ui-04b.md) · [Метрики, статусы и таблицы UI-03c](docs/05-quality/07-ui-03c.md) · [Формы и состояния UI-03b](docs/05-quality/06-ui-03b.md) · [API и журнал UI-03a](docs/05-quality/04-ui-03a.md) · [Аудит](docs/audit/README.md) · [План пилотных миграций](docs/audit/backlog.md) · [ADR](docs/03-architecture/04-adr.md)
 
-Версия 0.1.0 локальная. Публикация, лицензия и миграция продуктов требуют отдельного решения.
+Версия 0.2.0 подготовлена для установки из локального архива. Лицензия [Apache-2.0](LICENSE). Публикация в registry и миграции приложений выполняются отдельно.
