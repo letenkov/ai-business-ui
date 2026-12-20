@@ -1,2 +1,4 @@
 # UI-03 / UI-04 — extract shared components
 После approval UI-01/02 прочитай AGENTS и ADR. Извлеки проверенный минимальный UI из Revenue, не переписывай его произвольно. Начни с AppShell, Brand, PageHeader, Button, Panel и MetricCard. Затем формы, badges, feedback и table/list по inventory. Use scoped CSS vars, explicit variants, native accessibility; no API/auth/on-network side effects. Сохрани brand tokens, responsive и типографику. Добавь package build ESM + declarations + CSS exports, peer deps React, lockfile, component stories (Storybook или согласованная альтернатива), tests. Сформируй npm pack, проверь содержимое и локальную установку на обеих системах сборки в disposable checkouts. Не делай publish/push. Верни отчёт и артефакты, дождись approval миграции.
+
+Для запросов версии 0.2 следуй docs/06-enterprise/requests.md. Покажи два примера, проверь композицию, укажи решение и влияние на версию. Расширяй публичный API только после принятия запроса.
