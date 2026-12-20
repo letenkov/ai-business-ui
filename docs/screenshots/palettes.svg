@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 110" width="880" height="110">
+<title>AI Business UI — emerald, indigo, slate, plum</title>
+<g transform="translate(4 4)">
+<rect width="212" height="102" rx="12" fill="#f3f6f7"/>
+<text x="16" y="32" fill="#172e35" font-family="system-ui,sans-serif" font-size="18" font-weight="600">emerald</text>
+<rect x="16" y="48" width="39" height="38" rx="8" fill="#102c34" stroke="#102c34"/>
+<rect x="63" y="48" width="39" height="38" rx="8" fill="#00765e" stroke="#00765e"/>
+<rect x="110" y="48" width="39" height="38" rx="8" fill="#65e4bc" stroke="#65e4bc"/>
+<rect x="157" y="48" width="39" height="38" rx="8" fill="#f3f6f7" stroke="#dde5e8"/>
+</g>
+<g transform="translate(224 4)">
+<rect width="212" height="102" rx="12" fill="#f5f5fa"/>
+<text x="16" y="32" fill="#23223d" font-family="system-ui,sans-serif" font-size="18" font-weight="600">indigo</text>
+<rect x="16" y="48" width="39" height="38" rx="8" fill="#201d46" stroke="#201d46"/>
+<rect x="63" y="48" width="39" height="38" rx="8" fill="#4338ca" stroke="#4338ca"/>
+<rect x="110" y="48" width="39" height="38" rx="8" fill="#c7d2fe" stroke="#c7d2fe"/>
+<rect x="157" y="48" width="39" height="38" rx="8" fill="#f5f5fa" stroke="#dedfeb"/>
+</g>
+<g transform="translate(444 4)">
+<rect width="212" height="102" rx="12" fill="#f2f5fa"/>
+<text x="16" y="32" fill="#1c3049" font-family="system-ui,sans-serif" font-size="18" font-weight="600">slate</text>
+<rect x="16" y="48" width="39" height="38" rx="8" fill="#172d46" stroke="#172d46"/>
+<rect x="63" y="48" width="39" height="38" rx="8" fill="#245a98" stroke="#245a98"/>
+<rect x="110" y="48" width="39" height="38" rx="8" fill="#a9d8fa" stroke="#a9d8fa"/>
+<rect x="157" y="48" width="39" height="38" rx="8" fill="#f2f5fa" stroke="#d7e2ee"/>
+</g>
+<g transform="translate(664 4)">
+<rect width="212" height="102" rx="12" fill="#f7f4f8"/>
+<text x="16" y="32" fill="#322139" font-family="system-ui,sans-serif" font-size="18" font-weight="600">plum</text>
+<rect x="16" y="48" width="39" height="38" rx="8" fill="#38223f" stroke="#38223f"/>
+<rect x="63" y="48" width="39" height="38" rx="8" fill="#793f86" stroke="#793f86"/>
+<rect x="110" y="48" width="39" height="38" rx="8" fill="#edc7f5" stroke="#edc7f5"/>
+<rect x="157" y="48" width="39" height="38" rx="8" fill="#f7f4f8" stroke="#e8dfea"/>
+</g>
+</svg>

@@ -1,53 +1,84 @@
 # AI Business UI
 
-AI Business UI — самостоятельная корпоративная дизайн-система для React и TypeScript. В пакете доступны 17 компонентов, семантические токены, четыре палитры и интерактивный каталог. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) — первые целевые потребители и источники визуальных требований.
+[![Версия 1.0.0](https://img.shields.io/badge/release-v1.0.0-00765e)](https://github.com/letenkov/ai-business-ui/releases/tag/v1.0.0)
+[![Проверки main](https://github.com/letenkov/ai-business-ui/actions/workflows/architecture.yml/badge.svg?branch=main)](https://github.com/letenkov/ai-business-ui/actions/workflows/architecture.yml)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-245a98)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-172d46)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)](tsconfig.json)
 
-20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. [Независимые темы](docs/02-design/04-themes.md) доступны локально. В репозитории есть Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
+Дизайн-система для корпоративных приложений на React и TypeScript. Из 17 компонентов можно собрать рабочее пространство с навигацией, формами, показателями и таблицами. Приложение передаёт данные и обработчики событий, управляет маршрутами и правами доступа.
 
-Сборка и выпуск дизайн-системы должны опираться на собственные проверки. Миграции Revenue Recovery и Decision Memory выделены в отдельные проекты и требуют отдельного согласования.
+[Посмотреть примеры](#примеры-интерфейсов) · [Установить пакет](#установка-в-приложение) · [Создать приложение](#новое-приложение) · [Открыть документацию](docs/06-enterprise/README.md)
 
-[Публичный API](docs/06-enterprise/api.md) · [Интеграция и собственная палитра](docs/06-enterprise/integration.md) · [Руководство для агентов](docs/06-enterprise/agents.md)
+## Примеры интерфейсов
 
-Для новых проектов используйте `emerald`, `indigo`, `slate` или `plum`. Старые имена сохранены. Для [сборки своей темы из JSON](docs/06-enterprise/integration.md#внешняя-тема-без-форка) и тестов нужен Python 3. Для использования готового CSS достаточно обычного импорта.
+| CRM · поиск клиентов | Финансы · показатели и операции |
+|:---:|:---:|
+| [![Список клиентов с поиском и статусами](docs/screenshots/crm.png)](docs/screenshots/crm.png) | [![Показатели и таблица операций за месяц](docs/screenshots/finance.png)](docs/screenshots/finance.png) |
 
-## Установка в проект
+### Запуск Playground
 
-Для React и React DOM >=19.2.7 и <20 с поддержкой ESM и CSS. Скачайте архив и SHA256SUMS одного выпуска из [GitHub Releases](https://github.com/letenkov/ai-business-ui/releases). Поместите оба файла в vendor проекта. Проверьте сумму по доверенному отчёту выпуска.
-
-```sh
-(cd vendor && shasum -a 256 -c SHA256SUMS)
-npm install ./vendor/letenkov-ai-business-ui-1.0.0.tgz
-npm ls react react-dom
-```
-
-Сохраните архив, package.json и lockfile вместе. Пример импорта ниже. Для нового приложения см. [генератор Vite](docs/06-enterprise/bootstrap.md).
-
-## Локальный запуск
+В терминале из корня репозитория выполните команды ниже. Сборка проверена на Node.js 26.15.1 и npm 11.21.3. Для работы с токенами и запуска тестов нужен Python 3.
 
 ```sh
 npm ci
-npm test
-npm run story
 npm run playground
 ```
 
-Откройте [Playground](playground/dist/index.html) для проверки пяти сценариев без сети. [Storybook](catalog/README.md) устанавливается отдельно.
+Откройте локальный файл `playground/dist/index.html` в браузере. На macOS достаточно команды `open playground/dist/index.html`. После сборки Playground работает без сервера и сети.
 
-Открыть [интерактивный пример](stories/index.html) после сборки. Можно переключать меню из одного, двух и пяти разделов, сравнивать четыре темы, проверять ввод, ошибки, загрузку и пустое состояние. [Проверка геометрии](test-results/geometry.html) генерируется той же командой. Для сравнения палитр без установки зависимостей доступен [статический preview](preview/index.html).
+| Сценарий | Что попробовать |
+|---|---|
+| [CRM](docs/screenshots/crm.png) | Найдите «Бюро Парус», откройте карточку и вернитесь к списку с клавиатуры. |
+| [HR](docs/screenshots/hr.png) | Очистите поле «Подразделение» и попробуйте сохранить форму. |
+| [Финансы](docs/screenshots/finance.png) | Смените период и сравните показатели с таблицей операций. |
+| [Документы](docs/screenshots/documents.png) | Выберите вторую версию документа и передайте её на согласование. |
+| [Склад](docs/screenshots/warehouse.png) | Отфильтруйте остатки по артикулу и откройте карточку товара. |
 
-Проверено на Node 26.15.0 и npm 11.21.3. Для проверки и генерации токенов нужен Python 3. После изменения src/tokens.json выполнить `npm run tokens:generate` и `npm test`. Команда `npm run build` создаёт ESM, декларации и CSS в dist. React и react-dom предоставляет потребитель.
+В панели над примером выберите палитру, ширину экрана (360, 768, 1440 px или по ширине окна) и состояние (данные, загрузка, пусто, ошибка). Все данные синтетические. [Снимки пяти экранов](docs/screenshots) сделаны при ширине 768 px в [CI для 1.0.0](https://github.com/letenkov/ai-business-ui/actions/runs/50647843255).
 
-В npm test входит [проверка архитектуры](docs/05-quality/10-ds-02.md). Для отдельного запуска используйте `npm run check:architecture`. Репозитории потребителей для неё не нужны.
+### Каталог Storybook
 
-## Автономные проверки поставки
+В каталоге 34 истории для 17 компонентов. Запустите из корня после `npm ci`. У каталога свои зависимости.
 
-`npm run test:fixtures` собирает пакет и устанавливает один архив в два временных проекта Vite и esbuild. Соседние репозитории не требуются. Нужен доступ к npm или заполненный кеш. Проверки типов, CSS и единственной копии React обязательны. Для ручной проверки открыть `test-results/release/smoke.html` в Chrome и дождаться PASS у обоих сборщиков.
+```sh
+npm run build
+cd catalog
+npm install
+npm run dev
+```
 
-Для автоматической проверки в установленном Chrome выполнить `npm run test:fixtures -- --browser`. [Результаты и ограничения DS-03](docs/05-quality/11-ds-03.md).
+Откройте [localhost:6006](http://localhost:6006). Сравните Default и Alternative, измените параметры в Controls и проверьте доступность во вкладке Accessibility. [Сборка и автоматическая проверка каталога](catalog/README.md).
 
-Отдельная команда `npm run test:consumers` проверяет изолированные копии Revenue и Decision. Нужны соседние checkout с SHA из аудита и заполненный кеш npm. Открыть `test-results/pilots/smoke.html`. Исторические результаты UI-04b сохраняются отдельно.
+Для быстрого сравнения палитр откройте локальный файл `preview/index.html` без установки зависимостей. Команда `npm run story` из корня собирает отдельный пример навигации и форм в `stories/index.html` и проверку геометрии в `test-results/geometry.html`.
 
-## Подключение
+## Установка в приложение
+
+**Стабильный выпуск — [v1.0.0](https://github.com/letenkov/ai-business-ui/releases/tag/v1.0.0).** Пакет распространяется через GitHub Releases. В архив входят ESM, типы TypeScript, стили, темы и инструменты для своей палитры. Playground, Storybook, шаблон приложения и навыки агентов доступны в репозитории.
+
+Установите одинаковые версии React и React DOM в диапазоне `>=19.2.7 <20`. Сборщик должен поддерживать ESM и импорт CSS. [Для 1.0.0 проверены Vite, esbuild и Chrome](https://github.com/letenkov/ai-business-ui/actions/runs/50648360666). Поддержка SSR и полная RTL-вёрстка в эту проверку не входят.
+
+Из корня вашего приложения скачайте архив и контрольную сумму одного выпуска. В примере для macOS и Linux используется `shasum`. При ошибке проверки остановите установку.
+
+```sh
+(
+  set -e
+  base=https://github.com/letenkov/ai-business-ui/releases/download/v1.0.0
+  archive=letenkov-ai-business-ui-1.0.0.tgz
+  mkdir -p vendor
+  curl -fsSL "$base/$archive" -o "vendor/$archive"
+  curl -fsSL "$base/SHA256SUMS" -o vendor/SHA256SUMS
+  (cd vendor && shasum -a 256 -c SHA256SUMS)
+  npm install "./vendor/$archive"
+  npm ls react react-dom
+)
+```
+
+Сохраните архив в `vendor/` вместе с изменениями `package.json` и lockfile. Для повторной установки через `npm ci` нужен тот же файл по тому же пути.
+
+### Пример экрана
+
+Сначала подключите базовый CSS, затем палитру. Значение `data-theme` на корневом элементе должно совпадать с именем импортированной темы.
 
 ```tsx
 import { useState } from 'react'
@@ -72,6 +103,84 @@ export function Example({ refresh }: { refresh: () => void }) {
 }
 ```
 
-[Каталог API и проверка UI-04b](docs/05-quality/08-ui-04b.md) · [Метрики, статусы и таблицы UI-03c](docs/05-quality/07-ui-03c.md) · [Формы и состояния UI-03b](docs/05-quality/06-ui-03b.md) · [API и журнал UI-03a](docs/05-quality/04-ui-03a.md) · [Аудит](docs/audit/README.md) · [План пилотных миграций](docs/audit/backlog.md) · [ADR](docs/03-architecture/04-adr.md)
+## Компоненты
 
-Версия 1.0.0 сохраняет публичный API 0.2.0. Для отката восстановите предыдущий архив, package.json и lockfile, затем выполните npm ci и повторите тесты. Лицензия [Apache-2.0](LICENSE). Публикация в registry и миграции приложений выполняются отдельно.
+| Задача | Публичные компоненты |
+|---|---|
+| Собрать каркас и меню | `AppShell`, `Brand`, `Navigation` |
+| Оформить страницу и секции | `PageHeader`, `Panel` |
+| Создать форму | `Field`, `Input`, `Select`, `Textarea`, `Button` |
+| Показать данные | `MetricGrid`, `MetricCard`, `TableRegion`, `StatusBadge` |
+| Объяснить состояние экрана | `Loading`, `EmptyState`, `Feedback` |
+
+[Публичный API](docs/06-enterprise/api.md) · [Примеры в Storybook](catalog) · [Запрос компонента](docs/06-enterprise/requests.md)
+
+## Цветовые темы
+
+![Четыре палитры с цветами боковой панели, основной кнопки, акцента и фона](docs/screenshots/palettes.svg)
+
+Для переключения тем импортируйте CSS каждой нужной палитры один раз и меняйте `data-theme` на контейнере `.abu-theme`. Цвета ошибок, предупреждений и успешных действий общие для всех брендов. [Прежние имена палитр](docs/02-design/04-themes.md) сохраняются для совместимости.
+
+Чтобы собрать собственную тему, сохраните [пример Atlas](fixtures/shared/atlas.json) как `atlas.json` в корне приложения с установленным пакетом. Выполните команду и подключите `src/atlas.css` после базовых стилей с `data-theme="atlas"`.
+
+```sh
+python3 node_modules/@letenkov/ai-business-ui/tools/abu_theme.py atlas.json src/atlas.css
+```
+
+[Дизайн-токены](docs/02-design/02-design-tokens.md) · [Настройка темы и проверка контраста](docs/06-enterprise/integration.md#внешняя-тема-без-форка)
+
+## Новое приложение
+
+Из корня репозитория дизайн-системы передайте генератору путь к **новому** каталогу, проверенный архив и начальную тему (`emerald` или `indigo`). Замените путь к архиву на свой.
+
+```sh
+node scripts/bootstrap.mjs ../north /path/to/vendor/letenkov-ai-business-ui-1.0.0.tgz emerald
+cd ../north
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+[Генератор и шаблон Vite](docs/06-enterprise/bootstrap.md) · [Подключение в существующий проект](docs/06-enterprise/integration.md)
+
+## Работа с AI-агентами
+
+Выберите [навык для своего агента](docs/06-enterprise/agents.md) и укажите в задаче версию библиотеки, сборщик и ожидаемое поведение экрана.
+
+| Навык | Для какой задачи |
+|---|---|
+| [abu-bootstrap](skills/abu-bootstrap/SKILL.md) | Создать приложение из шаблона |
+| [abu-integrate](skills/abu-integrate/SKILL.md) | Подключить библиотеку и собрать экран |
+| [abu-theme](skills/abu-theme/SKILL.md) | Добавить фирменную палитру |
+| [abu-review](skills/abu-review/SKILL.md) | Проверить изменения интерфейса |
+| [abu-component](skills/abu-component/SKILL.md) | Подготовить расширение библиотеки |
+
+## Архитектура и разработка
+
+[Целевая архитектура](docs/06-enterprise/architecture.md) описывает семь слоёв — Foundations, Primitives, Components, Layouts, Patterns, Templates и Themes. Компоненты получают данные через props, дочерние элементы и callbacks. Бизнес-правила, сетевые запросы и авторизация остаются в приложении.
+
+Запускайте проверки из корня репозитория после `npm ci`.
+
+| Команда | Что проверяет или создаёт |
+|---|---|
+| `npm run build` | ESM, декларации TypeScript и CSS в `dist/` |
+| `npm test` | Тесты пакета, публичного API и границ архитектуры |
+| `npm run check:architecture` | Только архитектурные ограничения |
+| `npm run tokens:generate` | Обновляет CSS после изменения `src/tokens.json`. Затем выполните `npm test` |
+| `npm run test:fixtures` | Установку одного архива в изолированные проекты Vite и esbuild |
+| `npm run test:fixtures -- --browser` | Те же проверки с установленным Chrome |
+
+Для стендов нужен доступ к npm или заполненный кеш. Ручная проверка — откройте `test-results/release/smoke.html` после `test:fixtures`. Оба сборщика должны показать PASS.
+
+Отдельная команда `npm run test:consumers` работает с копиями [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter). Только для неё нужны соседние репозитории на [зафиксированных коммитах](docs/02-design/01-baseline.md) и кеш npm. Результат доступен локально в `test-results/pilots/smoke.html`.
+
+## Выпуски и поддержка
+
+Версия 1.0.0 сохраняет публичный API 0.2.0. Для обновления замените архив и обновите зависимость и lockfile вместе. Для отката восстановите предыдущий архив, `package.json` и lockfile, выполните `npm ci` и повторите тесты и сборку.
+
+- [Изменения](CHANGELOG.md) · [Версионирование](docs/06-enterprise/versioning.md) · [Обратная совместимость](docs/06-enterprise/compatibility.md) · [Выпуск](docs/06-enterprise/release.md)
+- [Разработка компонентов](docs/06-enterprise/development.md) · [Архитектурные решения](docs/06-enterprise/adr.md) · [План развития](docs/06-enterprise/roadmap.md)
+- [Аудит пилотных приложений](docs/audit/README.md) · [План миграций](docs/audit/backlog.md)
+
+Лицензия [Apache-2.0](LICENSE). © 2026 Eugene Letenkov.
