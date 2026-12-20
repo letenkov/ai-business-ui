@@ -18,3 +18,7 @@ const { readFileSync } = await import('node:fs')
 mkdirSync('test-results/playground',{recursive:true})
 writeFileSync('test-results/playground/smoke.html', html.replace('<div id="root">','<p id="result">Ожидание</p><div id="root">')
   .replace(/<\/html>$/, '<script>'+readFileSync('test/playground.js','utf8')+'</script></html>'))
+const zoom = readFileSync('test/playground-zoom.js','utf8')
+writeFileSync('test-results/playground/zoom.html', html.replace(/<\/html>$/, () =>
+  '<section style="position:absolute;top:0;background:white"><output id="zoom-result">Checking</output>'+
+  '<div id="previews" style="display:grid;grid-template-columns:repeat(5,auto)"></div></section><script>'+zoom+'</script></html>'))
