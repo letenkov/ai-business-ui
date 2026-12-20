@@ -17,4 +17,4 @@ for (const item of readdirSync(folder,{withFileTypes:true})) {
 const target = join(folder,name)
 mkdirSync(target)
 const source = fileURLToPath(new URL('../skills/'+name,import.meta.url))
-cpSync(source,target,{recursive:true,force:false,errorOnExist:true})
+for (const item of readdirSync(source)) cpSync(join(source,item),join(target,item),{recursive:true,force:false,errorOnExist:true})
