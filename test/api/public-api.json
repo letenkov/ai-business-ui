@@ -1,0 +1,359 @@
+{
+  "name": "@letenkov/ai-business-ui",
+  "type": "module",
+  "paths": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./themes/revenue.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/revenue.css"
+    },
+    "./themes/decision-indigo.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/decision-indigo.css"
+    },
+    "./themes/decision-slate.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/decision-slate.css"
+    },
+    "./themes/decision-plum.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/decision-plum.css"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=19.2.7 <20",
+    "react-dom": ">=19.2.7 <20"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "runtime": {
+    "AppShell": "function",
+    "Brand": "function",
+    "Button": "function",
+    "EmptyState": "function",
+    "Feedback": "function",
+    "Field": "function",
+    "Input": "function",
+    "Loading": "function",
+    "MetricCard": "function",
+    "MetricGrid": "function",
+    "Navigation": "function",
+    "PageHeader": "function",
+    "Panel": "function",
+    "Select": "function",
+    "StatusBadge": "function",
+    "TableRegion": "function",
+    "Textarea": "function"
+  },
+  "declarations": {
+    "AppShell": [
+      "export declare function AppShell<K extends string>(arg0: AppShellProps<K>): import(\"react\").JSX.Element;"
+    ],
+    "AppShellProps": [
+      "export type AppShellProps<K extends string> = NavigationProps<K> & { brand: ReactNode; account?: ReactNode; children: ReactNode; };"
+    ],
+    "Brand": [
+      "export declare function Brand(arg0: BrandProps): import(\"react\").JSX.Element;"
+    ],
+    "BrandProps": [
+      "export type BrandProps = { name: string; icon?: ReactNode; };"
+    ],
+    "Button": [
+      "export declare function Button(arg0: ButtonProps): import(\"react\").JSX.Element;"
+    ],
+    "ButtonProps": [
+      "export type ButtonProps = ComponentPropsWithRef<'button'> & { variant?: 'primary' | 'secondary'; busy?: boolean; busyLabel?: string; };"
+    ],
+    "EmptyState": [
+      "export declare function EmptyState(arg0: EmptyStateProps): import(\"react\").JSX.Element;"
+    ],
+    "EmptyStateProps": [
+      "export type EmptyStateProps = { title: string; description?: string; icon?: ReactNode; action?: ReactNode; };"
+    ],
+    "Feedback": [
+      "export declare function Feedback(arg0: FeedbackProps): import(\"react\").JSX.Element;"
+    ],
+    "FeedbackProps": [
+      "export type FeedbackProps = { tone: Tone; announce: 'alert' | 'status' | 'off'; children: ReactNode; };"
+    ],
+    "Field": [
+      "export declare function Field(arg0: FieldProps): import(\"react\").JSX.Element;"
+    ],
+    "FieldControlProps": [
+      "export type FieldControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: boolean; };"
+    ],
+    "FieldProps": [
+      "export type FieldProps = { id?: string; label: string; description?: string; error?: string; 'aria-describedby'?: string; children: (props: FieldControlProps) => ReactNode; };"
+    ],
+    "Input": [
+      "export declare function Input(arg0: InputProps): import(\"react\").JSX.Element;"
+    ],
+    "InputProps": [
+      "export type InputProps = ComponentPropsWithRef<'input'>;"
+    ],
+    "Loading": [
+      "export declare function Loading(arg0: LoadingProps): import(\"react\").JSX.Element;"
+    ],
+    "LoadingProps": [
+      "export type LoadingProps = { label: string; };"
+    ],
+    "MetricCard": [
+      "export declare function MetricCard(arg0: MetricCardProps): import(\"react\").JSX.Element;"
+    ],
+    "MetricCardProps": [
+      "export type MetricCardProps = { label: string; value: ReactNode; icon?: ReactNode; variant?: 'normal' | 'emphasis' | 'warning'; };"
+    ],
+    "MetricGrid": [
+      "export declare function MetricGrid(arg0: MetricGridProps): import(\"react\").JSX.Element;"
+    ],
+    "MetricGridProps": [
+      "export type MetricGridProps = { children: ReactNode; };"
+    ],
+    "Navigation": [
+      "export declare function Navigation<K extends string>(arg0: NavigationProps<K>): import(\"react\").JSX.Element;"
+    ],
+    "NavigationProps": [
+      "export type NavigationProps<K extends string> = { navigation: readonly NavItem<K>[]; activeId: NoInfer<K>; onNavigate: (id: K) => void; navigationLabel?: string; };"
+    ],
+    "NavItem": [
+      "export type NavItem<K extends string> = { id: K; label: string; icon?: ReactNode; };"
+    ],
+    "PageHeader": [
+      "export declare function PageHeader(arg0: PageHeaderProps): import(\"react\").JSX.Element;"
+    ],
+    "PageHeaderProps": [
+      "export type PageHeaderProps = { title: string; subtitle?: ReactNode; actions?: ReactNode; };"
+    ],
+    "Panel": [
+      "export declare function Panel(arg0: PanelProps): import(\"react\").JSX.Element;"
+    ],
+    "PanelProps": [
+      "export type PanelProps = { title?: string; actions?: ReactNode; children: ReactNode; };"
+    ],
+    "Select": [
+      "export declare function Select(arg0: SelectProps): import(\"react\").JSX.Element;"
+    ],
+    "SelectProps": [
+      "export type SelectProps = ComponentPropsWithRef<'select'>;"
+    ],
+    "StatusBadge": [
+      "export declare function StatusBadge(arg0: StatusBadgeProps): import(\"react\").JSX.Element;"
+    ],
+    "StatusBadgeProps": [
+      "export type StatusBadgeProps = { text: string; tone: Tone; };"
+    ],
+    "TableRegion": [
+      "export declare function TableRegion(arg0: TableRegionProps): import(\"react\").JSX.Element;"
+    ],
+    "TableRegionProps": [
+      "export type TableRegionProps = { label: string; children: ReactNode; };"
+    ],
+    "Textarea": [
+      "export declare function Textarea(arg0: TextareaProps): import(\"react\").JSX.Element;"
+    ],
+    "TextareaProps": [
+      "export type TextareaProps = ComponentPropsWithRef<'textarea'> & { mono?: boolean; };"
+    ],
+    "Tone": [
+      "export type Tone = 'neutral' | 'success' | 'warning' | 'error' | 'info';"
+    ]
+  },
+  "css": {
+    "./styles.css": {
+      ".abu-theme": [
+        "--abu-size-control-height",
+        "--abu-size-control-radius",
+        "--abu-size-grid-gap",
+        "--abu-size-main-padding",
+        "--abu-size-max-width",
+        "--abu-size-panel-padding",
+        "--abu-size-panel-radius",
+        "--abu-size-sidebar-width",
+        "--abu-type-body-size",
+        "--abu-type-font-family",
+        "--abu-type-heading-size",
+        "--abu-type-line-height"
+      ]
+    },
+    "./themes/revenue.css": {
+      ".abu-theme[data-theme=\"revenue\"]": [
+        "--abu-color-accent",
+        "--abu-color-account-divider",
+        "--abu-color-alert-error-background",
+        "--abu-color-alert-error-text",
+        "--abu-color-alert-success-background",
+        "--abu-color-alert-success-text",
+        "--abu-color-background",
+        "--abu-color-border",
+        "--abu-color-control-border-strong",
+        "--abu-color-empty-icon",
+        "--abu-color-error-background",
+        "--abu-color-error-text",
+        "--abu-color-focus",
+        "--abu-color-focus-on-dark",
+        "--abu-color-metric-inverse-icon-bg",
+        "--abu-color-metric-inverse-label",
+        "--abu-color-metric-label",
+        "--abu-color-metric-warning-bg",
+        "--abu-color-metric-warning-icon",
+        "--abu-color-muted",
+        "--abu-color-nav-active",
+        "--abu-color-nav-hover",
+        "--abu-color-nav-text",
+        "--abu-color-neutral-background",
+        "--abu-color-neutral-text",
+        "--abu-color-on-primary",
+        "--abu-color-on-sidebar",
+        "--abu-color-panel-shadow",
+        "--abu-color-primary",
+        "--abu-color-primary-hover",
+        "--abu-color-primary-soft",
+        "--abu-color-secondary-hover",
+        "--abu-color-sidebar",
+        "--abu-color-success-background",
+        "--abu-color-success-text",
+        "--abu-color-surface",
+        "--abu-color-text",
+        "--abu-color-warning-background",
+        "--abu-color-warning-text"
+      ]
+    },
+    "./themes/decision-indigo.css": {
+      ".abu-theme[data-theme=\"decision-indigo\"]": [
+        "--abu-color-accent",
+        "--abu-color-account-divider",
+        "--abu-color-alert-error-background",
+        "--abu-color-alert-error-text",
+        "--abu-color-alert-success-background",
+        "--abu-color-alert-success-text",
+        "--abu-color-background",
+        "--abu-color-border",
+        "--abu-color-control-border-strong",
+        "--abu-color-empty-icon",
+        "--abu-color-error-background",
+        "--abu-color-error-text",
+        "--abu-color-focus",
+        "--abu-color-focus-on-dark",
+        "--abu-color-metric-inverse-icon-bg",
+        "--abu-color-metric-inverse-label",
+        "--abu-color-metric-label",
+        "--abu-color-metric-warning-bg",
+        "--abu-color-metric-warning-icon",
+        "--abu-color-muted",
+        "--abu-color-nav-active",
+        "--abu-color-nav-hover",
+        "--abu-color-nav-text",
+        "--abu-color-neutral-background",
+        "--abu-color-neutral-text",
+        "--abu-color-on-primary",
+        "--abu-color-on-sidebar",
+        "--abu-color-panel-shadow",
+        "--abu-color-primary",
+        "--abu-color-primary-hover",
+        "--abu-color-primary-soft",
+        "--abu-color-secondary-hover",
+        "--abu-color-sidebar",
+        "--abu-color-success-background",
+        "--abu-color-success-text",
+        "--abu-color-surface",
+        "--abu-color-text",
+        "--abu-color-warning-background",
+        "--abu-color-warning-text"
+      ]
+    },
+    "./themes/decision-slate.css": {
+      ".abu-theme[data-theme=\"decision-slate\"]": [
+        "--abu-color-accent",
+        "--abu-color-account-divider",
+        "--abu-color-alert-error-background",
+        "--abu-color-alert-error-text",
+        "--abu-color-alert-success-background",
+        "--abu-color-alert-success-text",
+        "--abu-color-background",
+        "--abu-color-border",
+        "--abu-color-control-border-strong",
+        "--abu-color-empty-icon",
+        "--abu-color-error-background",
+        "--abu-color-error-text",
+        "--abu-color-focus",
+        "--abu-color-focus-on-dark",
+        "--abu-color-metric-inverse-icon-bg",
+        "--abu-color-metric-inverse-label",
+        "--abu-color-metric-label",
+        "--abu-color-metric-warning-bg",
+        "--abu-color-metric-warning-icon",
+        "--abu-color-muted",
+        "--abu-color-nav-active",
+        "--abu-color-nav-hover",
+        "--abu-color-nav-text",
+        "--abu-color-neutral-background",
+        "--abu-color-neutral-text",
+        "--abu-color-on-primary",
+        "--abu-color-on-sidebar",
+        "--abu-color-panel-shadow",
+        "--abu-color-primary",
+        "--abu-color-primary-hover",
+        "--abu-color-primary-soft",
+        "--abu-color-secondary-hover",
+        "--abu-color-sidebar",
+        "--abu-color-success-background",
+        "--abu-color-success-text",
+        "--abu-color-surface",
+        "--abu-color-text",
+        "--abu-color-warning-background",
+        "--abu-color-warning-text"
+      ]
+    },
+    "./themes/decision-plum.css": {
+      ".abu-theme[data-theme=\"decision-plum\"]": [
+        "--abu-color-accent",
+        "--abu-color-account-divider",
+        "--abu-color-alert-error-background",
+        "--abu-color-alert-error-text",
+        "--abu-color-alert-success-background",
+        "--abu-color-alert-success-text",
+        "--abu-color-background",
+        "--abu-color-border",
+        "--abu-color-control-border-strong",
+        "--abu-color-empty-icon",
+        "--abu-color-error-background",
+        "--abu-color-error-text",
+        "--abu-color-focus",
+        "--abu-color-focus-on-dark",
+        "--abu-color-metric-inverse-icon-bg",
+        "--abu-color-metric-inverse-label",
+        "--abu-color-metric-label",
+        "--abu-color-metric-warning-bg",
+        "--abu-color-metric-warning-icon",
+        "--abu-color-muted",
+        "--abu-color-nav-active",
+        "--abu-color-nav-hover",
+        "--abu-color-nav-text",
+        "--abu-color-neutral-background",
+        "--abu-color-neutral-text",
+        "--abu-color-on-primary",
+        "--abu-color-on-sidebar",
+        "--abu-color-panel-shadow",
+        "--abu-color-primary",
+        "--abu-color-primary-hover",
+        "--abu-color-primary-soft",
+        "--abu-color-secondary-hover",
+        "--abu-color-sidebar",
+        "--abu-color-success-background",
+        "--abu-color-success-text",
+        "--abu-color-surface",
+        "--abu-color-text",
+        "--abu-color-warning-background",
+        "--abu-color-warning-text"
+      ]
+    }
+  }
+}

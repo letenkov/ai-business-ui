@@ -269,3 +269,18 @@ test('table scrolls only far enough to reveal a partly hidden focused control', 
   button.focus()
   assert.equal(region.scrollLeft, 10)
 })
+
+test('default navigation and busy labels remain localizable without changing button semantics', async () => {
+  const sample = (navigationLabel, busyLabel) => h('div', null,
+    h(Navigation, { navigation:items, activeId:'0', onNavigate:()=>{}, navigationLabel }),
+    h(Button, {busy:true, busyLabel}, 'Save'))
+  await render(sample())
+  assert.equal(find('nav').getAttribute('aria-label'), 'Основная навигация')
+  const button = find('button[aria-busy=true]')
+  assert.equal(button.type, 'button')
+  assert.equal(button.disabled, true)
+  assert.equal(button.textContent, 'SaveОбработка…')
+  await render(sample('Sections', 'Working'))
+  assert.equal(find('nav').getAttribute('aria-label'), 'Sections')
+  assert.equal(button.textContent, 'SaveWorking')
+})

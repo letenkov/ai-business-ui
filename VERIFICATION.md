@@ -1,5 +1,7 @@
 # Проверки
 
+[DS-01 · Снимок API, проверка типов, CSS и поведения](docs/05-quality/09-ds-01.md)
+
 [UI-01b · Галерея, матрица 90 экранов и проверка PNG](docs/audit/baseline.md)
 
 [UI-04b · Полный пакет в esbuild и Vite](docs/05-quality/08-ui-04b.md)
