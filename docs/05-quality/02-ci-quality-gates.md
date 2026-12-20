@@ -1,4 +1,5 @@
-# CI/quality gates
+# CI и приёмка
 
+[Workflow DS-02](../../.github/workflows/architecture.yml) запускает npm ci и npm test на push и pull request. Включены сборка, проверка типов, токенов, слоёв, CSS, фактического npm-архива, публичного API и DOM-тесты. [Локальные результаты и ограничения](10-ds-02.md). Обязательность проверки в настройках защиты ветки не подтверждена.
 
-Для starter: python3 scripts/verify_tokens.py. Для будущей React библиотеки: lockfile install, typecheck, lint, unit, build, accessibility, screenshots, npm pack and consumer smoke. После согласования инструментария добавить workflow с pinned actions и минимумом permissions. CI не публикует пакет по умолчанию. Проверять artifact contents and license, secret scan, dependency scanning. Никаких production данных/screenshots. При ошибке остановить этап. Скриншот diff не заменяет проверку функциональности. Полный regression в consumer PR, не один только package unit test.
+Отдельно остаются lint, полная проверка доступности, браузерная регрессия, проверка лицензий, секретов и зависимостей, установка архива в независимые стенды DS-03. CI не публикует пакет. Не использовать производственные данные. При ошибке остановить продвижение кандидата. Сравнение скриншотов дополняет функциональные проверки. Полную регрессию приложений выполнять в их интеграционных PR.

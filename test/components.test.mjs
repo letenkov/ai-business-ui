@@ -9,6 +9,21 @@ const dom = new JSDOM('<div id="root"></div>')
 globalThis.window = dom.window
 globalThis.document = dom.window.document
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
+
+// The test runner isolates this file in its own process. Also catch attempted
+// requests when a component swallows the error.
+const network = []
+function blocked() {
+  network.push('network access')
+  throw Error('Unexpected network request in UI')
+}
+globalThis.fetch = window.fetch = blocked
+for (const key of ['XMLHttpRequest','WebSocket','EventSource']) {
+  globalThis[key] = window[key] = blocked
+}
+window.navigator.sendBeacon = blocked
+test.afterEach(() => assert.deepEqual(network.splice(0), []))
+
 const { createRoot } = await import('react-dom/client')
 const root = createRoot(document.querySelector('#root'))
 const render = element => act(() => root.render(element))

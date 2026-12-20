@@ -20,6 +20,8 @@ npm run story
 
 Проверено на Node 26.15.0 и npm 11.21.3. Для проверки и генерации токенов нужен Python 3. После изменения src/tokens.json выполнить `npm run tokens:generate` и `npm test`. Команда `npm run build` создаёт ESM, декларации и CSS в dist. React и react-dom предоставляет потребитель.
 
+В npm test входит [проверка архитектуры](docs/05-quality/10-ds-02.md). Для отдельного запуска используйте `npm run check:architecture`. Репозитории потребителей для неё не нужны.
+
 Для проверки архива в изолированных копиях обоих приложений выполнить `npm run test:consumers` и открыть `test-results/ui-04b/smoke.html`. Нужны соседние checkout с SHA из аудита и заполненный кеш npm.
 
 ## Подключение

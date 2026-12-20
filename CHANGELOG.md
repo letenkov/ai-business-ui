@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · DS-02
+
+- В npm test добавлены проверки архитектуры, содержимого npm-архива и изоляции стилей. Отдельная команда npm run check:architecture. Подготовлен workflow для GitHub Actions.
+
 ## Unreleased · DS-01
 
 - Утверждены [SemVer](docs/06-enterprise/versioning.md) и [политика обратной совместимости](docs/06-enterprise/compatibility.md).

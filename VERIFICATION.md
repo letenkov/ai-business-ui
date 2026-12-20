@@ -1,5 +1,7 @@
 # Проверки
 
+[DS-02 · Границы модулей, CSS и npm-архива](docs/05-quality/10-ds-02.md)
+
 [DS-01 · Снимок API, проверка типов, CSS и поведения](docs/05-quality/09-ds-01.md)
 
 [UI-01b · Галерея, матрица 90 экранов и проверка PNG](docs/audit/baseline.md)
