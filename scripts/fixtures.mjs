@@ -6,8 +6,8 @@ import assert from 'node:assert/strict'
 import { build, exercise, inspect, install, run } from './package-smoke.mjs'
 
 const tmp = mkdtempSync(join(tmpdir(),'abu-fixtures-'))
-const output = resolve('test-results/ds-03')
-const targets = [['esbuild','revenue'], ['vite','decision-indigo']]
+const output = resolve('test-results/ds-04')
+const targets = [['esbuild','emerald'], ['vite','indigo']]
 
 function fixture([bundler, theme], pkg) {
   const dir = mkdtempSync(join(tmp,bundler + '-'))
@@ -23,6 +23,10 @@ function fixture([bundler, theme], pkg) {
   copyFileSync('test/consumers/fixture.tsx',join(src,'fixture.tsx'))
   run(dir, 'npm', 'ci', '--ignore-scripts', '--no-fund', '--no-audit', '--prefer-offline')
   const metadata = install(dir, bundler, pkg, join(tmp,'cache'))
+  copyFileSync('fixtures/shared/atlas.json', join(dir,'atlas.json'))
+  console.log(run(dir,'python3','node_modules/@letenkov/ai-business-ui/tools/abu_theme.py',
+    'atlas.json','src/atlas.css'))
+  writeFileSync(join(src,'atlas.css.d.ts'), 'export {}\n')
   const assets = build(dir)
   const {copies, page} = inspect(assets,dir,bundler,theme,bundler,true)
   return {page, result:{bundler,theme,...metadata,copies,sizes:assets.sizes,archive:pkg.sha256}}
@@ -51,9 +55,9 @@ async function browserCheck(report) {
 
 try {
   assert.ok(process.argv.slice(2).every(arg => arg === '--browser'), 'Expected --browser or no flags')
-  const report = exercise(tmp,output,'DS-03',targets,fixture)
+  const report = exercise(tmp,output,'DS-04',targets,fixture)
   if (process.argv.includes('--browser')) await browserCheck(report)
-  else console.log('Browser not run. Open test-results/ds-03/smoke.html or use npm run test:fixtures -- --browser')
+  else console.log('Browser not run. Open test-results/ds-04/smoke.html or use npm run test:fixtures -- --browser')
 } finally {
   rmSync(tmp,{recursive:true,force:true})
 }

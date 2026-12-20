@@ -2,11 +2,13 @@
 
 AI Business UI — самостоятельная корпоративная дизайн-система для React и TypeScript. В локальной версии доступны 17 компонентов, семантические токены, четыре палитры и интерактивный каталог. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) — первые целевые потребители и источники визуальных требований.
 
-20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. В план входят [независимые темы](docs/02-design/04-themes.md), Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
+20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. [Независимые темы](docs/02-design/04-themes.md) доступны локально. В план входят Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
 
 Сборка и выпуск дизайн-системы должны опираться на собственные проверки. Миграции Revenue Recovery и Decision Memory выделены в отдельные проекты и требуют отдельного согласования.
 
 [Публичный API](docs/06-enterprise/api.md) · [Интеграция и собственная палитра](docs/06-enterprise/integration.md) · [Руководство для агентов](docs/06-enterprise/agents.md)
+
+Для новых проектов используйте `emerald`, `indigo`, `slate` или `plum`. Старые имена сохранены. Для [сборки своей темы из JSON](docs/06-enterprise/integration.md#внешняя-тема-без-форка) и тестов нужен Python 3. Для использования готового CSS достаточно обычного импорта.
 
 ## Локальный запуск
 
@@ -24,7 +26,7 @@ npm run story
 
 ## Автономные проверки поставки
 
-`npm run test:fixtures` собирает пакет и устанавливает один архив в два временных проекта Vite и esbuild. Соседние репозитории не требуются. Нужен доступ к npm или заполненный кеш. Проверки типов, CSS и единственной копии React обязательны. Для ручной проверки открыть `test-results/ds-03/smoke.html` в Chrome и дождаться PASS у обоих сборщиков.
+`npm run test:fixtures` собирает пакет и устанавливает один архив в два временных проекта Vite и esbuild. Соседние репозитории не требуются. Нужен доступ к npm или заполненный кеш. Проверки типов, CSS и единственной копии React обязательны. Для ручной проверки открыть `test-results/ds-04/smoke.html` в Chrome и дождаться PASS у обоих сборщиков.
 
 Для автоматической проверки в установленном Chrome выполнить `npm run test:fixtures -- --browser`. [Результаты и ограничения DS-03](docs/05-quality/11-ds-03.md).
 
@@ -36,14 +38,14 @@ npm run story
 import { useState } from 'react'
 import { AppShell, Button, Panel } from '@letenkov/ai-business-ui'
 import '@letenkov/ai-business-ui/styles.css'
-import '@letenkov/ai-business-ui/themes/decision-indigo.css'
+import '@letenkov/ai-business-ui/themes/indigo.css'
 
 const items = [{ id: 'list', label: 'Реестр' }, { id: 'dates', label: 'Календарь' }] as const
 
 export function Example({ refresh }: { refresh: () => void }) {
   const [page, setPage] = useState<(typeof items)[number]['id']>('list')
   return (
-    <div className="abu-theme" data-theme="decision-indigo">
+    <div className="abu-theme" data-theme="indigo">
       <AppShell brand="Рабочее пространство" navigation={items} activeId={page} onNavigate={setPage}>
         <h1>{page === 'list' ? 'Реестр' : 'Календарь'}</h1>
         <Panel title="Записи" actions={<Button onClick={refresh}>Обновить</Button>}>

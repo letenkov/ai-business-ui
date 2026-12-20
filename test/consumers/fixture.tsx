@@ -7,10 +7,16 @@ import '@letenkov/ai-business-ui/themes/decision-indigo.css'
 import '@letenkov/ai-business-ui/themes/decision-slate.css'
 import '@letenkov/ai-business-ui/themes/decision-plum.css'
 
-const themes = ['revenue', 'decision-indigo', 'decision-slate', 'decision-plum'] as const
+import '@letenkov/ai-business-ui/themes/emerald.css'
+import '@letenkov/ai-business-ui/themes/indigo.css'
+import '@letenkov/ai-business-ui/themes/slate.css'
+import '@letenkov/ai-business-ui/themes/plum.css'
+
+const builtins = ['emerald', 'indigo', 'slate', 'plum', 'revenue', 'decision-indigo', 'decision-slate', 'decision-plum'] as const
 const items = [{ id: 'first', label: 'Обзор' }, { id: 'second', label: 'Список' }] as const
 
-export function PackageSmoke({ initial }: { initial: 'revenue' | 'decision-indigo' }) {
+export function PackageSmoke({ initial, external }: { initial: typeof builtins[number], external?: string }) {
+  const themes: readonly string[] = external ? [...builtins, external] : builtins
   const [theme, setTheme] = useState<typeof themes[number]>(initial)
   const [page, setPage] = useState<typeof items[number]['id']>('first')
   return (

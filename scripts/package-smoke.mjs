@@ -12,10 +12,11 @@ export const run = (cwd, command, ...args) =>
   execFileSync(command, args, {cwd, encoding:'utf8', stdio:['ignore','pipe','inherit']}).trim()
 export const npm = (cwd, ...args) => run(cwd, 'npm', ...args, '--no-fund', '--no-audit', '--offline')
 const tokens = JSON.parse(read('src/tokens.json'))
-export const colors = Object.fromEntries(Object.entries(tokens.themes).map(([name, theme]) => {
-  const values = theme.primary.slice(1).match(/../g).map(x => parseInt(x, 16))
-  return [name, 'rgb(' + values.join(', ') + ')']
-}))
+const palettes = {...tokens.themes}
+for (const [alias, base] of Object.entries(tokens.aliases)) palettes[alias] = tokens.themes[base]
+const rgb = hex => 'rgb(' + hex.slice(1).match(/../g).map(x => parseInt(x, 16)).join(', ') + ')'
+const values = (themes, key) => Object.fromEntries(Object.entries(themes).map(([name, theme]) => [name, rgb(theme[key])]))
+export const colors = values(palettes, 'primary')
 
 export function build(dir) {
   console.log(npm(dir, 'run', 'build'))
@@ -34,13 +35,14 @@ export function build(dir) {
   return { ...assets, sizes }
 }
 
-function browserPage({js, css}, initial, label) {
+function browserPage({js, css}, initial, label, themes) {
   // Inline the actual outputs to support file:// without Vite's absolute asset URLs.
   return `<!doctype html><html lang="ru"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
     <style>${css}</style><div id="root" data-smoke></div>
     <script>Object.defineProperty(window,'localStorage',{value:{getItem:()=>null,setItem:()=>{}}})</script>
     <script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script>
-    <script type="module">const initial=${JSON.stringify(initial)},colors=${JSON.stringify(colors)}
+    <script type="module">const initial=${JSON.stringify(initial)},colors=${JSON.stringify(values(themes,'primary'))}
+    const sidebars=${JSON.stringify(values(themes,'sidebar'))}
     const label=${JSON.stringify(label)}
     ${read('test/consumers/browser.js')}</script></html>`
 }
@@ -104,10 +106,15 @@ export function install(dir, bundler, pkg, cache) {
 
 export function inspect(output, dir, bundler, theme, label, standalone = false) {
   const copies = checkGraph(dir, bundler, standalone)
-  for (const selector of ['.abu-shell','.abu-nav-item','.abu-panel','.abu-button',...Object.keys(colors)]) {
+  const themes = {...palettes}
+  if (standalone) {
+    const {name,base,overrides} = JSON.parse(read(join(dir,'atlas.json')))
+    themes[name] = {...palettes[base], ...overrides}
+  }
+  for (const selector of ['.abu-shell','.abu-nav-item','.abu-panel','.abu-button',...Object.keys(themes)]) {
     assert.ok(output.css.includes(selector), selector)
   }
-  return {copies, page:browserPage(output,theme,label)}
+  return {copies, page:browserPage(output,theme,label,themes)}
 }
 
 export function exercise(tmp, output, title, targets, consume) {

@@ -8,7 +8,7 @@ const examples = {
   admin: { brand: 'Revenue Recovery', role: 'Администратор', items: ['Импорт'] },
   decision: { brand: 'Память решений', role: 'Редактор', items: ['Реестр', 'Календарь', 'Уроки', 'Новый черновик', 'Похожие'] },
 }
-const themes = { revenue: 'Revenue', 'decision-indigo': 'Indigo', 'decision-slate': 'Slate Blue', 'decision-plum': 'Plum' }
+const themes = { emerald: 'Emerald', indigo: 'Indigo', slate: 'Slate', plum: 'Plum' }
 const glyphs = [
   'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4',
@@ -19,7 +19,7 @@ const glyphs = [
 
 function Story() {
   const [example, setExample] = useState<keyof typeof examples>('analyst')
-  const [theme, setTheme] = useState('revenue')
+  const [theme, setTheme] = useState('emerald')
   const [index, setIndex] = useState('0')
   const [mode, setMode] = useState('edit')
   const busy = mode === 'loading'
@@ -48,7 +48,7 @@ function Story() {
               <Select {...props} value={example} onChange={event => {
                 const value = event.target.value as keyof typeof examples
                 setExample(value)
-                setTheme(value === 'decision' ? 'decision-indigo' : 'revenue')
+                setTheme(value === 'decision' ? 'indigo' : 'emerald')
                 setIndex('0')
               }}>
                 <option value="admin">Импорт · 1 раздел</option>

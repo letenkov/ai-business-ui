@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Themeable React components for AI Business UI",
   "files": [
-    "dist"
+    "dist",
+    "tools/abu_theme.py",
+    "tools/theme.schema.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -34,6 +36,22 @@
     "./themes/decision-plum.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/themes/decision-plum.css"
+    },
+    "./themes/emerald.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/emerald.css"
+    },
+    "./themes/indigo.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/indigo.css"
+    },
+    "./themes/slate.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/slate.css"
+    },
+    "./themes/plum.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/themes/plum.css"
     }
   },
   "scripts": {

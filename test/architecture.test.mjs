@@ -109,7 +109,7 @@ test('neighboring scopes keep their own palette', () => {
       .map(name => read('dist/themes/' + name + '.css')).join('\n')
     const tokens = JSON.parse(read('src/tokens.json'))
     for (const el of document.querySelectorAll('section, div')) {
-      const expected = tokens.themes[el.dataset.theme]?.primary ?? ''
+      const expected = tokens.themes[tokens.aliases[el.dataset.theme]]?.primary ?? ''
       assert.equal(getComputedStyle(el).getPropertyValue('--abu-color-primary').trim(), expected)
     }
   } finally { dom.window.close() }
@@ -125,7 +125,8 @@ test('archive rejects type leaks and unlisted files', t => {
   const dir = sandbox(t)
   const pkg = join(dir,'package')
   mkdirSync(pkg)
-  for (const name of ['dist','package.json','README.md']) cpSync(name, join(pkg,name), {recursive:true})
+  mkdirSync(join(pkg,'tools'))
+  for (const name of ['dist','package.json','README.md','tools/abu_theme.py','tools/theme.schema.json']) cpSync(name, join(pkg,name), {recursive:true})
   const archive = join(dir,'fixture.tgz')
   function packAndCheck() {
     const files = readdirSync(pkg, {recursive:true, withFileTypes:true})

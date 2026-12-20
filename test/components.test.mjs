@@ -119,7 +119,8 @@ test('CSS is scoped and all referenced variables exist for every theme', () => {
   check(style.sheet.cssRules)
   assert.doesNotMatch(css, /#[\da-f]{3,8}\b|@import|url\(/i)
   const vars = [...css.matchAll(/var\((--abu-[\w-]+)\)/g)]
-  for (const theme of Object.keys(JSON.parse(read('src/tokens.json')).themes)) {
+  const tokens = JSON.parse(read('src/tokens.json'))
+  for (const theme of Object.keys({...tokens.themes, ...tokens.aliases})) {
     const colors = read('dist/themes/' + theme + '.css')
     for (const [,name] of vars) assert.ok((css + colors).includes(name + ':'), theme + ' ' + name)
   }

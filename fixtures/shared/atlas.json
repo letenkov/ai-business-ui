@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "atlas",
+  "base": "emerald",
+  "overrides": {
+    "primary": "#235398",
+    "primaryHover": "#183f79",
+    "focus": "#235398"
+  }
+}

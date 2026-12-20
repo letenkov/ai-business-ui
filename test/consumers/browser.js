@@ -25,7 +25,8 @@ async function verify() {
   const badge = get('td .abu-badge')
   const statusColor = getComputedStyle(badge).backgroundColor
   check(badge.textContent === 'Проверка' && getComputedStyle(badge).borderRadius === '20px', 'status')
-  const metricColor = getComputedStyle(get('.abu-metric--emphasis')).backgroundColor
+  const metricColor = () => getComputedStyle(get('.abu-metric--emphasis')).backgroundColor
+  check(metricColor() === sidebars[initial], 'initial metric theme')
   note.value = 'черновик'
   get('nav button:last-child').click()
   await frame()
@@ -41,9 +42,7 @@ async function verify() {
     visited.add(current)
     check(get('input[name=note]') === note && note.value === 'черновик', 'input identity')
     check(getComputedStyle(badge).backgroundColor === statusColor, 'stable status')
-    if (current !== initial) {
-      check(getComputedStyle(get('.abu-metric--emphasis')).backgroundColor !== metricColor, 'metric theme')
-    }
+    check(metricColor() === sidebars[current], 'metric theme ' + current)
   }
   check(visited.size === Object.keys(colors).length && theme.dataset.theme === initial, 'theme cycle')
   return 'PASS'
