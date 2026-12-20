@@ -3,7 +3,7 @@
 Из корня библиотеки запустите генератор с путём нового каталога, проверенным архивом и начальной темой emerald или indigo. Родительский каталог должен существовать. Имя проекта начинается со строчной латинской буквы и может содержать цифры и дефис. Существующий каталог не перезаписывается.
 
 ```sh
-node scripts/bootstrap.mjs ../north ./test-results/release/letenkov-ai-business-ui-0.2.0.tgz emerald
+node scripts/bootstrap.mjs ../north ./test-results/release/letenkov-ai-business-ui-1.0.0.tgz emerald
 cd ../north
 npm ci
 npm test

@@ -3,7 +3,8 @@
 [DS-04](../05-quality/12-ds-04.md) проверен локально. Все четыре старых имени сохранены. Внешняя тема Atlas прошла проверку в Chrome с Vite и esbuild.
 
 - [x] [DS-03 · Два автономных стенда и проверка в обычном Chrome](11-ds-03.md)
-- [ ] Подтвердить автоматический запуск DS-03 через Playwright в CI
+- [x] [Прогон Playwright в CI для 0.2.0](https://github.com/letenkov/ai-business-ui/actions/runs/50621146218)
+- [Приёмка стабильного контракта 1.0.0](15-stable.md)
 
 - [x] [DS-02 · Локальные проверки архитектуры](10-ds-02.md)
 - [x] Первый прогон DS-02 в [GitHub Actions № 50597104321](https://github.com/letenkov/ai-business-ui/actions/runs/50597104321) прошёл
@@ -21,7 +22,7 @@
 
 - [x] UI-01 реальный baseline SHA + inventory и [90 исходных PNG](../audit/baseline.md)
 - [x] Владелец выбрал тему Decision, одобрил визуальный эталон Revenue
-- [ ] Tokens schema/contrast и CSS scope проверены
+- [x] Tokens schema/contrast и CSS scope проверены в библиотеке
 - [x] [Публичный API компонентов](08-ui-04b.md) документирован; нет business/network deps
 - [x] [UI-04a](05-ui-04a.md) — первый набор компонентов проверен в esbuild и Vite
 - [x] [UI-04b](08-ui-04b.md) — полный пакет проверен в обоих сборщиках
@@ -29,5 +30,5 @@
 - [ ] Decision все функции сохранены, новая тема утверждена
 - [ ] Клавиатура, focus, labels, 360/768/1440, zoom проверены
 - [ ] Test outputs, artifacts, known limitations и rollback documented
-- [ ] License, release approval и registry подтверждены
+- [x] Лицензия Apache-2.0 и канал GitHub Releases согласованы. Выпуск 0.2.0 подтверждён
 Никакие незапущенные проверки не считать пройденными. По завершении каждого этапа зафиксировать scope, SHA, команды, результаты, ссылки, допущения и открытые вопросы.

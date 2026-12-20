@@ -1,6 +1,6 @@
 # AI Business UI
 
-AI Business UI — самостоятельная корпоративная дизайн-система для React и TypeScript. В локальной версии доступны 17 компонентов, семантические токены, четыре палитры и интерактивный каталог. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) — первые целевые потребители и источники визуальных требований.
+AI Business UI — самостоятельная корпоративная дизайн-система для React и TypeScript. В пакете доступны 17 компонентов, семантические токены, четыре палитры и интерактивный каталог. [Revenue Recovery](https://github.com/letenkov/ai-revenue-recovery-starter) и [Decision Memory](https://github.com/letenkov/ai-decision-memory-starter) — первые целевые потребители и источники визуальных требований.
 
 20.12.2026 утверждены [шесть архитектурных решений](docs/06-enterprise/README.md) и [дорожная карта DS-01–13](docs/06-enterprise/roadmap.md). При переходе к [семи слоям](docs/06-enterprise/architecture.md) сохраняем все 17 компонентов и действующие импорты. [Независимые темы](docs/02-design/04-themes.md) доступны локально. В репозитории есть Storybook, Playground, шаблон приложения и Agent Skills. См. [анализ 17 требований](docs/06-enterprise/gap.md).
 
@@ -12,11 +12,11 @@ AI Business UI — самостоятельная корпоративная д�
 
 ## Установка в проект
 
-Для React и React DOM >=19.2.7 и <20 с поддержкой ESM и CSS. Получите проверенный архив и файл SHA256SUMS из каталога test-results/release. Поместите оба файла в vendor проекта. Проверьте сумму по доверенному отчёту выпуска.
+Для React и React DOM >=19.2.7 и <20 с поддержкой ESM и CSS. Скачайте архив и SHA256SUMS одного выпуска из [GitHub Releases](https://github.com/letenkov/ai-business-ui/releases). Поместите оба файла в vendor проекта. Проверьте сумму по доверенному отчёту выпуска.
 
 ```sh
 (cd vendor && shasum -a 256 -c SHA256SUMS)
-npm install ./vendor/letenkov-ai-business-ui-0.2.0.tgz
+npm install ./vendor/letenkov-ai-business-ui-1.0.0.tgz
 npm ls react react-dom
 ```
 
@@ -74,4 +74,4 @@ export function Example({ refresh }: { refresh: () => void }) {
 
 [Каталог API и проверка UI-04b](docs/05-quality/08-ui-04b.md) · [Метрики, статусы и таблицы UI-03c](docs/05-quality/07-ui-03c.md) · [Формы и состояния UI-03b](docs/05-quality/06-ui-03b.md) · [API и журнал UI-03a](docs/05-quality/04-ui-03a.md) · [Аудит](docs/audit/README.md) · [План пилотных миграций](docs/audit/backlog.md) · [ADR](docs/03-architecture/04-adr.md)
 
-Версия 0.2.0 подготовлена для установки из локального архива. Лицензия [Apache-2.0](LICENSE). Публикация в registry и миграции приложений выполняются отдельно.
+Версия 1.0.0 сохраняет публичный API 0.2.0. Для отката восстановите предыдущий архив, package.json и lockfile, затем выполните npm ci и повторите тесты. Лицензия [Apache-2.0](LICENSE). Публикация в registry и миграции приложений выполняются отдельно.
