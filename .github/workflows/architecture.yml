@@ -15,3 +15,5 @@ jobs:
           node-version: '26.15.1'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
+      - name: Check packaged UI in esbuild, Vite and Chrome
+        run: npm run test:fixtures -- --browser

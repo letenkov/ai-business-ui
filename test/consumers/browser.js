@@ -48,4 +48,4 @@ async function verify() {
   check(visited.size === Object.keys(colors).length && theme.dataset.theme === initial, 'theme cycle')
   return 'PASS'
 }
-verify().then(result => parent.report(initial, result), e => parent.report(initial, 'FAIL ' + e.message))
+verify().then(result => parent.report(label, result), e => parent.report(label, 'FAIL ' + e.message))

@@ -42,6 +42,7 @@
     "check:architecture": "npm run build && node scripts/architecture/check.mjs",
     "tokens:generate": "python3 scripts/verify_tokens.py --generate",
     "story": "npm run build && tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict stories/shell.tsx && node scripts/story.mjs",
+    "test:fixtures": "npm run build && node scripts/fixtures.mjs",
     "test:consumers": "npm test && node scripts/consumers.mjs"
   },
   "peerDependencies": {
@@ -54,6 +55,7 @@
     "css-tree": "3.2.1",
     "esbuild": "0.28.2",
     "jsdom": "29.1.1",
+    "playwright-core": "1.63.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "typescript": "5.9.3"

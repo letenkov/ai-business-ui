@@ -4,6 +4,7 @@ import { lstatSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
 import ts from 'typescript'
+import { pack } from '../pack.mjs'
 import { checkGraph } from './graph.mjs'
 import { checkStyles } from './styles.mjs'
 
@@ -75,10 +76,7 @@ function main() {
   assert.deepEqual(checkTree('dist', config.options).files, distFiles, 'Unexpected dist contents')
   const tmp = mkdtempSync(join(tmpdir(), 'abu-pack-'))
   try {
-    const [info] = JSON.parse(execFileSync('npm', ['pack','--json','--offline','--ignore-scripts',
-      '--cache', join(tmp,'cache'), '--pack-destination', tmp], {encoding:'utf8'}))
-    assert.deepEqual(info.bundled, [])
-    const packed = checkArchive(join(tmp, info.filename))
+    const packed = checkArchive(pack(tmp).archive)
     console.log('Architecture PASS:', source.modules, 'source modules,', packed.modules,
       'packed JS/declarations,', packed.themes, 'themes,', packFiles.length, 'files')
   } finally {
