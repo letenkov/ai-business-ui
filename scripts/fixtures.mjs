@@ -27,9 +27,18 @@ function fixture([bundler, theme], pkg) {
   console.log(run(dir,'python3','node_modules/@letenkov/ai-business-ui/tools/abu_theme.py',
     'atlas.json','src/atlas.css'))
   writeFileSync(join(src,'atlas.css.d.ts'), 'export {}\n')
+  // Test server-side ESM consumption of the installed archive with each React pair.
+  const markup = run(dir,'node','--input-type=module','-e', `
+    import {createElement as h} from 'react'
+    import {renderToString} from 'react-dom/server'
+    import {Panel, Button} from '@letenkov/ai-business-ui'
+    console.log(renderToString(h(Panel,{title:'SSR'},h(Button,null,'Action'))))
+  `)
+  assert.match(markup,/aria-labelledby=/)
+  assert.match(markup,/>Action<\/button>/)
   const assets = build(dir)
   const {copies, page} = inspect(assets,dir,bundler,theme,bundler,true)
-  return {page, result:{bundler,theme,...metadata,copies,sizes:assets.sizes,archive:pkg.sha256}}
+  return {page, result:{bundler,theme,ssr:true,...metadata,copies,sizes:assets.sizes,archive:pkg.sha256}}
 }
 
 async function browserCheck(report) {
