@@ -13,3 +13,8 @@ const html = `<!doctype html><html lang="ru"><meta charset="utf-8">
 <style>${asset('.css')}</style><div id="root"></div><script>${asset('.js').replaceAll(/<\/script/gi,'<\\/script')}</script></html>`
 mkdirSync('playground/dist',{recursive:true})
 writeFileSync('playground/dist/index.html',html)
+
+const { readFileSync } = await import('node:fs')
+mkdirSync('test-results/playground',{recursive:true})
+writeFileSync('test-results/playground/smoke.html', html.replace('<div id="root">','<p id="result">Ожидание</p><div id="root">')
+  .replace(/<\/html>$/, '<script>'+readFileSync('test/playground.js','utf8')+'</script></html>'))
