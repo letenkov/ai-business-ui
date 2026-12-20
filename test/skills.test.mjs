@@ -15,7 +15,7 @@ test('skill descriptions distinguish the five intents and installation preserves
     const install = () => execFileSync(process.execPath,['scripts/install-skill.mjs',name,folder],{stdio:'pipe'})
     install()
     const content = readFileSync(join(folder,name,'SKILL.md'),'utf8')
-    assert.ok(content.includes('0.2.x') && content.includes('name: '+name))
+    assert.ok(content.includes('0.2.x') && content.includes('1.0.x') && content.includes('name: '+name))
     const description = content.match(/^description: (.+)/m)[1]
     assert.ok(description.includes(intent))
     descriptions.push(description)
@@ -24,4 +24,12 @@ test('skill descriptions distinguish the five intents and installation preserves
     assert.equal(readFileSync(join(folder,key,'SKILL.md'),'utf8'),content)
   }
   for (const intent of Object.values(intents)) assert.equal(descriptions.filter(d=>d.includes(intent)).length,1)
+})
+
+test('both integration examples compile against the public contract and Harbor passes contrast', () => {
+  execFileSync('node_modules/.bin/tsc',['--strict','--noEmit','--noUncheckedSideEffectImports',
+    '--moduleResolution','bundler','--module','esnext','--target','es2022','--jsx','react-jsx',
+    'test/skills/control.tsx','test/skills/trial.tsx'])
+  const result = execFileSync('python3',['tools/abu_theme.py','test/skills/harbor.json'],{encoding:'utf8'})
+  assert.match(result,/PASS: 39 colors, 33 contrast pairs/)
 })
