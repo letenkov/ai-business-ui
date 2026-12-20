@@ -1,4 +1,4 @@
-import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
 export type FieldControlProps = {
   id: string
@@ -33,24 +33,4 @@ export function Field({ id, label, description, error, children, 'aria-described
       {error && <span className="abu-error" id={errorId}>{error}</span>}
     </div>
   )
-}
-
-export type InputProps = ComponentPropsWithRef<'input'>
-export type SelectProps = ComponentPropsWithRef<'select'>
-export type TextareaProps = ComponentPropsWithRef<'textarea'> & { mono?: boolean }
-
-function classes(base: string, extra?: string) {
-  return extra ? base + ' ' + extra : base
-}
-
-export function Input({ className, ...props }: InputProps) {
-  return <input {...props} className={classes('abu-control abu-input', className)} />
-}
-
-export function Select({ className, ...props }: SelectProps) {
-  return <select {...props} className={classes('abu-control abu-select', className)} />
-}
-
-export function Textarea({ className, mono = false, ...props }: TextareaProps) {
-  return <textarea {...props} className={classes(mono ? 'abu-control abu-textarea abu-mono' : 'abu-control abu-textarea', className)} />
 }

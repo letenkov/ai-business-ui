@@ -1,11 +1,5 @@
 import type { FocusEvent, ReactNode } from 'react'
-import type { Tone } from './feedback.js'
-
-export type MetricGridProps = { children: ReactNode }
-
-export function MetricGrid({ children }: MetricGridProps) {
-  return <div className="abu-metrics">{children}</div>
-}
+import type { Tone } from '../foundations/tone.js'
 
 export type MetricCardProps = {
   label: string

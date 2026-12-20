@@ -61,7 +61,11 @@ function checkGraph(dir, bundler, standalone) {
     inputs = readdirSync(assets).filter(name => name.endsWith('.js.map'))
       .flatMap(name => JSON.parse(read(join(assets,name))).sources)
   }
-  assert.ok(inputs.some(path => path.includes('@letenkov/ai-business-ui/dist/index.js')))
+  // Rollup drops a pure re-export entry from source maps. Verify the actual implementations.
+  for (const module of ['primitives/controls','components/field','components/feedback',
+    'components/data-display','components/navigation','layouts/shell']) {
+    assert.ok(inputs.some(path => path.endsWith('@letenkov/ai-business-ui/dist/' + module + '.js')), module)
+  }
   const copies = {}
   for (const name of ['react','react-dom']) {
     const marker = 'node_modules/' + name + '/'

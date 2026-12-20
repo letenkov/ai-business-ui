@@ -36,7 +36,7 @@ async function mutate(path, change, expectedFailure) {
 }
 
 test('removing a type-only export fails even when runtime exports are unchanged', async () => {
-  await mutate('dist/index.d.ts', text => text.replace('export type NavItem', 'type NavItem'),
+  await mutate('dist/components/navigation.d.ts', text => text.replace('export type NavItem', 'type NavItem'),
     /Public API drift: declarations/)
 })
 
@@ -49,6 +49,6 @@ test('removing a theme path fails even when its CSS file still exists', async ()
 })
 
 test('making an optional prop mandatory fails the contract', async () => {
-  await mutate('dist/index.d.ts', text => text.replace('busyLabel?:', 'busyLabel:'),
+  await mutate('dist/primitives/controls.d.ts', text => text.replace('busyLabel?:', 'busyLabel:'),
     /Public API drift: declarations/)
 })

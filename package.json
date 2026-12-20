@@ -55,6 +55,7 @@
     }
   },
   "scripts": {
+    "prebuild": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc && node scripts/build.mjs",
     "test": "python3 scripts/verify_tokens.py && npm run build && node scripts/architecture/check.mjs && node --test test/*.test.mjs",
     "check:architecture": "npm run build && node scripts/architecture/check.mjs",

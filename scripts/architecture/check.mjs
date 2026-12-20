@@ -11,8 +11,8 @@ import { checkStyles } from './styles.mjs'
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const api = read(new URL('../../test/api/public-api.json', import.meta.url))
 const distFiles = [
-  'index.js','index.d.ts','data-display.js','data-display.d.ts','feedback.js','feedback.d.ts',
-  'fields.js','fields.d.ts','css.d.ts','styles.css','tokens.json',
+  ...['index', 'foundations/tone', 'primitives/controls', 'components/field', 'components/feedback', 'components/data-display', 'components/navigation', 'layouts/shell'].flatMap(name => [name+'.js', name+'.d.ts']),
+  'css.d.ts','styles.css','tokens.json',
   ...Object.keys(api.css).filter(k => k.startsWith('./themes/')).map(k => k.slice(2)),
 ].sort()
 const packFiles = ['README.md','package.json','tools/abu_theme.py','tools/theme.schema.json', ...distFiles.map(f => 'dist/' + f)].sort()

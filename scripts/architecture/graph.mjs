@@ -10,7 +10,7 @@ const forbidden = new Set([
   'process', 'Deno', 'Bun', 'dangerouslySetInnerHTML', 'innerHTML', 'outerHTML',
   'insertAdjacentHTML', 'accessToken', 'authToken', 'authorization',
 ])
-const mixed = /^(index|feedback|data-display|fields)\.(?:tsx|js|d\.ts)$/
+const mixed = /^index\.(?:tsx|js|d\.ts)$/
 const code = /\.[cm]?[jt]sx?$/
 
 function checkCycles(edges) {
@@ -94,12 +94,6 @@ export function checkGraph(root, names, options) {
       if (/^index\./.test(target)) fail(ref, 'Import through public entry -> ' + target)
       edges.get(name).add(target)
       if (/^index\./.test(name) && ts.isExportDeclaration(node)) return
-      // Only this type crosses the old flat modules. Other imports use layered directories.
-      const bindings = node.importClause?.namedBindings
-      if (/^data-display\./.test(name) && /^feedback\./.test(target) &&
-          node.importClause?.isTypeOnly && !node.importClause.name && bindings &&
-          ts.isNamedImports(bindings) && bindings.elements.length === 1 &&
-          (bindings.elements[0].propertyName ?? bindings.elements[0].name).text === 'Tone') return
       const dest = layerFor(target)
       if (!owner || !dest || !canUse(owner, dest)) fail(ref, 'Layer violation -> ' + target)
     }

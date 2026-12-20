@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-export type Tone = 'neutral' | 'success' | 'warning' | 'error' | 'info'
+import type { Tone } from '../foundations/tone.js'
+
 export type FeedbackProps = {
   tone: Tone
   announce: 'alert' | 'status' | 'off'

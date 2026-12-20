@@ -9,7 +9,7 @@ export const allowed = {
   themes: ['foundations'],
 }
 
-// Transitional symbol map until DS-05 splits the four mixed modules.
+// Protect against reintroducing mixed definitions in the public entry.
 // Props have the same owner as their component.
 const symbols = {
   foundations: ['Tone'],

@@ -300,3 +300,12 @@ test('default navigation and busy labels remain localizable without changing but
   assert.equal(find('nav').getAttribute('aria-label'), 'Sections')
   assert.equal(button.textContent, 'SaveWorking')
 })
+
+test('consumer composes a link menu with Brand and Panel outside AppShell', () => {
+  render(h('div', null, h(Brand, {name:'Workspace'}),
+    h('nav', {'aria-label':'Sections'}, h('a', {href:'#list','aria-current':'page'}, 'List')),
+    h('main', {id:'list'}, h(Panel, {title:'Records'}, 'No records'))))
+  assert.equal(find('nav a').hash, '#list')
+  assert.equal(find('main h2').textContent, 'Records')
+  assert.equal(find('.abu-navigation'), null)
+})
