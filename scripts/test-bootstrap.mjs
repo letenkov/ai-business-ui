@@ -32,13 +32,26 @@ try {
     const lock = join(first,'package-lock.json')
     const current = readFileSync(config,'utf8')
     const currentLock = readFileSync(lock)
+    const manifest = join(first,'package.json')
+    const currentManifest = readFileSync(manifest)
     writeFileSync(config,current.replaceAll('emerald','revenue').replaceAll('indigo','decision-indigo'))
     copyFileSync(previous,join(first,'vendor/previous.tgz'))
     npm(first,'install','--package-lock-only','--ignore-scripts','./vendor/previous.tgz')
     verify(first,previous,'previous.tgz')
+    const priorManifest = readFileSync(manifest)
+    const priorLock = readFileSync(lock)
+    // Keep the 0.2.0 screen and CSS paths untouched throughout the upgrade and rollback.
+    for (const [pkg, deps, tgz, filename] of [
+      [currentManifest,currentLock,archive,'ui.tgz'],
+      [priorManifest,priorLock,previous,'previous.tgz'],
+    ]) {
+      writeFileSync(manifest,pkg)
+      writeFileSync(lock,deps)
+      verify(first,tgz,filename)
+    }
     writeFileSync(config,current)
+    writeFileSync(manifest,currentManifest)
     writeFileSync(lock,currentLock)
-    npm(first,'pkg','set','dependencies.@letenkov/ai-business-ui=file:vendor/ui.tgz')
     verify(first,archive)
   }
 } finally { rmSync(root,{recursive:true,force:true}) }
