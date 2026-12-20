@@ -1,0 +1,21 @@
+{
+  "name": "abu-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --no-open",
+    "build": "tsc --noEmit && storybook build --disable-telemetry -o dist"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "10",
+    "@storybook/addon-a11y": "10",
+    "@storybook/addon-docs": "10",
+    "storybook": "10",
+    "vite": "7.3.8",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
